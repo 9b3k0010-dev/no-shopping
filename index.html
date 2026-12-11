@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>購不到商城 - Frutiger Aero Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6.4.0 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+        }
+        
+        /* Custom Background Image & Overlay */
+        .aero-bg {
+            background: linear-gradient(rgba(5, 15, 25, 0.5), rgba(5, 15, 25, 0.5)), 
+                        url('https://i.pinimg.com/736x/59/76/50/5976508905254219b064d467e54f9dff.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Frutiger Aero Translucent Glass Panels */
+        .glass-panel {
+            background: rgba(12, 22, 34, 0.6);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .glass-header {
+            background: rgba(10, 20, 32, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-card {
+            background: rgba(15, 28, 42, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            background: rgba(25, 45, 68, 0.85);
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 12px 28px rgba(0, 160, 233, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+            border-color: rgba(255, 255, 255, 0.85);
+        }
+
+        .glass-panel-dark {
+            background: rgba(10, 15, 25, 0.95);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        /* Ultra Heavy & Clear Text Shadows for maximum legibility */
+        .text-drop-shadow {
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 1px 2px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Specialized Ultra-Clear Gold Glow Title */
+        .banner-glow-text {
+            color: #ffeb3b;
+            text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 0 15px rgba(255, 235, 59, 0.9);
+        }
+
+        /* 2000s Specular Glossy Button Styling */
+        .glossy-btn {
+            background: linear-gradient(to bottom, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.5) 50%, rgba(0,0,0,0.15) 51%, rgba(255,255,255,0.6) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 1);
+            transition: all 0.2s ease;
+            text-shadow: none;
+        }
+        .glossy-btn:hover {
+            background: linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(255,255,255,0.7) 50%, rgba(0,0,0,0.05) 51%, rgba(255,255,255,0.85) 100%);
+            box-shadow: 0 6px 18px rgba(0, 160, 233, 0.5), inset 0 1px 0 rgba(255, 255, 255, 1);
+            transform: translateY(-1px);
+        }
+
+        .glossy-dark-btn {
+            background: linear-gradient(to bottom, #1e293b 0%, #0f172a 50%, #020617 51%, #0f172a 100%);
+            color: #fef08a;
+            border: 1px solid rgba(250, 204, 21, 0.7);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: all 0.2s ease;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+        }
+        .glossy-dark-btn:hover {
+            background: linear-gradient(to bottom, #334155 0%, #1e293b 50%, #0f172a 51%, #1e293b 100%);
+            border-color: #facc15;
+            box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .glossy-primary {
+            background: linear-gradient(to bottom, #50c4f8 0%, #2087e6 50%, #1562bf 51%, #1f85e4 100%);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 15px rgba(21, 98, 191, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: all 0.2s ease;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+        }
+        .glossy-primary:hover {
+            background: linear-gradient(to bottom, #69d0ff 0%, #2e94f3 50%, #186ed7 51%, #2b91f2 100%);
+            box-shadow: 0 6px 20px rgba(32, 135, 230, 0.75), inset 0 1px 0 rgba(255, 255, 255, 1);
+            transform: translateY(-1px);
+        }
+
+        /* Floating Aero Water Bubbles */
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2) 70%, rgba(255, 255, 255, 0.4) 100%);
+            border-radius: 50%;
+            box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.9), 0 4px 15px rgba(0,0,0,0.12);
+            animation: floatBubble 10s infinite ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-26px) scale(1.08); }
+        }
+
+        /* Custom Aero Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.4);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Clicker Mini-Game Animations */
+        @keyframes floatUpMoney {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, 0) scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -45px) scale(1.15);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -95px) scale(1);
+            }
+        }
+        .floating-coin-text {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUpMoney 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            font-weight: 900;
+            color: #fde047;
+            text-shadow: -1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px 1.5px 0 #000, 0 4px 12px rgba(250, 204, 21, 0.85);
+            z-index: 60;
+            user-select: none;
+        }
+        .banknote-3d {
+            background: linear-gradient(135deg, #34d399 0%, #059669 30%, #0284c7 70%, #38bdf8 100%);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.9), inset 0 -4px 10px rgba(0, 40, 30, 0.6);
+            transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+        }
+        .banknote-3d:hover {
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 20px 42px rgba(16, 185, 129, 0.55), inset 0 2px 6px rgba(255, 255, 255, 1);
+        }
+        .banknote-3d:active {
+            transform: scale(0.94) translateY(3px);
+        }
+
+        /* Frutiger Aero Glossy Volume Range Slider */
+        input[type="range"].aero-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.25);
+            height: 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+        }
+        input[type="range"].aero-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #7dd3fc 50%, #0284c7 100%);
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), 0 0 8px rgba(56, 189, 248, 0.8);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].aero-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type="range"].aero-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #7dd3fc 50%, #0284c7 100%);
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col overflow-hidden text-white aero-bg selection:bg-cyan-500 selection:text-white">
+
+    <!-- Ambient Frutiger Aero Bubbles -->
+    <div class="bubble w-28 h-28 top-10 left-12 opacity-40 animate-pulse"></div>
+    <div class="bubble w-16 h-16 bottom-20 right-24 opacity-30" style="animation-delay: 2s;"></div>
+    <div class="bubble w-36 h-36 top-1/2 right-10 opacity-25" style="animation-delay: 4.5s;"></div>
+    <div class="bubble w-20 h-20 bottom-12 left-1/3 opacity-35" style="animation-delay: 1.5s;"></div>
+
+    <!-- MAIN FULL-WIDTH E-COMMERCE GLASS HEADER -->
+    <header class="sticky top-0 z-40 glass-header px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4 border-b border-white/40 shadow-lg shrink-0">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="scrollToTopOrHome()">
+            <div class="w-10 h-10 rounded-xl glossy-primary flex items-center justify-center text-white text-xl shadow-md border border-white/60">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-wide text-white text-drop-shadow">購不到商城</h1>
+                <p class="text-[10px] text-cyan-200 font-extrabold tracking-wider uppercase text-drop-shadow">Frutiger Aero Edition</p>
+            </div>
+        </div>
+
+        <!-- Top Nav Links -->
+        <nav class="flex items-center space-x-1 sm:space-x-2 text-xs sm:text-sm font-bold overflow-x-auto py-1">
+            <button id="nav-btn-home" onclick="scrollToTopOrHome()" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/50 text-white shadow-inner border border-cyan-300/70 transition text-drop-shadow">首頁</button>
+            <button id="nav-btn-all" onclick="switchView('all')" class="px-3.5 py-1.5 rounded-lg hover:bg-white/20 text-white transition text-drop-shadow">全部商品</button>
+            <button id="nav-btn-offers" onclick="switchView('offers')" class="px-3.5 py-1.5 rounded-lg hover:bg-white/20 text-white transition text-drop-shadow">最新優惠</button>
+            <button id="nav-btn-member" onclick="switchView('member')" class="px-3.5 py-1.5 rounded-lg hover:bg-white/20 text-white transition text-drop-shadow">會員專區</button>
+            <button id="nav-btn-orders" onclick="switchView('orders')" class="px-3.5 py-1.5 rounded-lg hover:bg-white/20 text-white transition text-drop-shadow">訂單查詢</button>
+        </nav>
+
+        <!-- Search, Cart & Profile Area -->
+        <div class="flex items-center space-x-2 sm:space-x-3">
+            <!-- Background Music Player & Glossy Volume Slider -->
+            <div class="flex items-center space-x-1.5 sm:space-x-2 bg-black/45 border border-cyan-300/60 px-2.5 sm:px-3 py-1.5 rounded-full shadow-inner backdrop-blur-md">
+                <div class="px-2 py-0.5 rounded-full bg-white/15 border border-white/30 text-[10px] font-extrabold text-cyan-100 flex items-center gap-1 shrink-0">
+                    <i class="fa-solid fa-music text-amber-300"></i><span>琉璃夢境曲</span>
+                </div>
+                <i id="bgm-vol-icon" class="fa-solid fa-volume-low text-cyan-300 text-xs shrink-0"></i>
+                <input type="range" id="bgm-volume-slider" min="0" max="100" value="50" oninput="changeBgmVolume(this.value)" class="aero-slider w-14 sm:w-20" title="拖曳調整背景音樂大小">
+                <span id="bgm-vol-text" class="text-[10px] font-mono font-bold text-cyan-100 w-7 text-right hidden md:inline">50%</span>
+            </div>
+
+            <!-- Mini-Game Button & Coin Balance -->
+            <button onclick="openGameModal()" class="glossy-dark-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold flex items-center space-x-1.5 border border-amber-400/80 shadow-lg group" title="點擊開啟賺錢小遊戲">
+                <i class="fa-solid fa-coins text-amber-400 group-hover:rotate-12 transition-transform"></i>
+                <span class="hidden md:inline text-amber-200">賺購不到幣</span>
+                <span class="bg-amber-400/25 text-amber-200 px-2 py-0.5 rounded-full text-xs font-mono border border-amber-300/40">
+                    <span id="header-coin-balance">0</span> 枚
+                </span>
+            </button>
+
+            <!-- Pachinko / Pinball Mini-Game Button -->
+            <button onclick="openPinballModal()" class="glossy-primary px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold flex items-center space-x-1.5 border border-cyan-200/80 shadow-lg group" title="遊玩 Aero 彈珠檯賺倍數獎勵">
+                <i class="fa-solid fa-bowling-ball text-amber-300 group-hover:bounce transition-transform"></i>
+                <span class="hidden sm:inline">彈珠檯</span>
+            </button>
+
+            <div class="relative hidden xl:block">
+                <input type="text" id="global-search-input" onkeyup="handleGlobalSearch(event)" placeholder="搜尋商品名稱..." class="bg-black/50 border border-white/60 rounded-full px-4 py-1.5 text-sm text-white placeholder-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-300 w-48 shadow-inner">
+                <button class="absolute right-3 top-2 text-cyan-200 hover:text-white" onclick="triggerSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <button onclick="toggleCartDrawer()" class="glossy-btn px-4 py-1.5 rounded-full text-sm font-extrabold text-slate-900 flex items-center space-x-2 relative">
+                <i class="fa-solid fa-cart-shopping text-cyan-800"></i>
+                <span class="hidden sm:inline">購物車</span>
+                <span id="cart-badge" class="bg-red-600 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full shadow border border-white/40">0</span>
+            </button>
+
+            <div id="auth-header-area">
+                <!-- Dynamic User Header Chip -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Scrollable Content Window -->
+    <div id="main-scroll-container" class="flex-1 overflow-y-auto p-3 sm:p-6 scroll-smooth">
+        <div class="max-w-7xl mx-auto glass-panel rounded-2xl overflow-hidden shadow-2xl flex flex-col border border-white/40 min-h-[calc(100vh-120px)]">
+
+            <!-- Dynamic View Container -->
+            <div id="view-container" class="p-4 sm:p-6">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Footer Section -->
+            <footer class="glass-panel border-t border-white/20 px-6 py-6 space-y-4 bg-white/10 mt-auto">
+                <div class="flex flex-wrap items-center justify-between gap-4 text-sm font-medium">
+                    <div class="flex flex-wrap space-x-6 text-slate-100">
+                        <a href="https://youtu.be/dQw4w9WgXcQ?si=RInsBV_v9YAvOLss" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-200 transition">關於我們</a>
+                        <a href="https://youtu.be/dQw4w9WgXcQ?si=RInsBV_v9YAvOLss" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-200 transition">聯絡我們</a>
+                        <a href="https://youtu.be/dQw4w9WgXcQ?si=RInsBV_v9YAvOLss" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-200 transition">付款與細則</a>
+                        <a href="https://youtu.be/dQw4w9WgXcQ?si=RInsBV_v9YAvOLss" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-200 transition">運送政策</a>
+                    </div>
+                    <div class="flex space-x-4 text-cyan-200">
+                        <a href="https://youtu.be/dQw4w9WgXcQ?si=RInsBV_v9YAvOLss" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube hover:text-white cursor-pointer text-lg"></i></a>
+                        <a href="https://youtu.be/dQw4w9WgXcQ?si=RInsBV_v9YAvOLss" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fa-brands fa-facebook hover:text-white cursor-pointer text-lg"></i></a>
+                        <a href="https://youtu.be/dQw4w9WgXcQ?si=RInsBV_v9YAvOLss" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram hover:text-white cursor-pointer text-lg"></i></a>
+                        <a href="https://youtu.be/dQw4w9WgXcQ?si=RInsBV_v9YAvOLss" target="_blank" rel="noopener noreferrer" title="Twitter"><i class="fa-brands fa-twitter hover:text-white cursor-pointer text-lg"></i></a>
+                    </div>
+                </div>
+                <div class="text-center text-xs text-cyan-100/80 border-t border-white/10 pt-4">
+                    本網站僅提供娛樂作用，不會收取任何費用 © 2000-2026 購不到商城 Frutiger Aero Edition.
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel-dark max-w-2xl w-full rounded-2xl p-6 relative shadow-2xl border border-white/40 text-white space-y-4">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-red-500 flex items-center justify-center text-white transition"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-product-content" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (Login / Register) -->
+    <div id="auth-modal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel-dark max-w-md w-full rounded-2xl p-6 relative shadow-2xl border border-sky-400/50 text-white space-y-6">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-red-500 flex items-center justify-center text-white transition"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="text-center space-y-1">
+                <div class="inline-block p-3 rounded-2xl bg-sky-500/20 text-cyan-300 border border-sky-400 mb-2">
+                    <i class="fa-solid fa-user-lock text-2xl"></i>
+                </div>
+                <h3 id="auth-modal-title" class="text-2xl font-bold">會員登入</h3>
+                <p class="text-xs text-cyan-200">體驗購不到商城 Frutiger Aero 專屬購物樂趣</p>
+            </div>
+
+            <div class="flex rounded-lg bg-white/10 p-1 border border-white/20">
+                <button id="auth-tab-login" onclick="switchAuthTab('login')" class="flex-1 py-1.5 rounded-md text-xs font-bold bg-sky-500 text-white shadow transition">登入</button>
+                <button id="auth-tab-register" onclick="switchAuthTab('register')" class="flex-1 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition">註冊新帳號</button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div id="register-fields" class="space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-medium text-cyan-200 mb-1">使用者名稱 / 暱稱</label>
+                        <input type="text" id="reg-name" placeholder="請輸入姓名" class="w-full bg-black/30 border border-white/30 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-cyan-200 mb-1">電子郵件 (帳號)</label>
+                    <input type="email" id="auth-email" required placeholder="user@aero.net" class="w-full bg-black/30 border border-white/30 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-cyan-200 mb-1">密碼</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••" class="w-full bg-black/30 border border-white/30 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-400">
+                </div>
+                <button type="submit" id="auth-submit-btn" class="glossy-primary w-full py-2.5 rounded-lg text-sm font-bold shadow transition">立即登入</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 max-w-md w-full bg-[#181f26]/95 backdrop-blur-xl border-l border-white/20 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col text-white">
+        <div class="p-4 border-b border-white/10 flex items-center justify-between bg-black/30">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-cart-shopping text-cyan-400"></i>
+                <h3 class="font-bold text-lg">您的購物車</h3>
+            </div>
+            <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-red-500 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-4">
+            <!-- Injected via JS -->
+        </div>
+        <div class="p-4 border-t border-white/10 bg-black/40 space-y-3">
+            <!-- Coin Balance Banner in Cart -->
+            <div class="bg-gradient-to-r from-amber-500/20 to-emerald-500/20 border border-amber-400/40 rounded-xl p-2.5 flex items-center justify-between text-xs">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-coins text-amber-300 text-base"></i>
+                    <div>
+                        <p class="text-amber-200 font-bold">目前持有購不到幣</p>
+                        <p class="text-[10px] text-slate-300">1 枚購不到幣 = NT$1 折抵</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span id="cart-coin-balance" class="font-mono font-extrabold text-amber-300 text-sm">0 枚</span>
+                    <button onclick="toggleCartDrawer(); openGameModal();" class="block text-[10px] text-cyan-300 hover:underline mt-0.5">+ 點鈔賺幣</button>
+                </div>
+            </div>
+
+            <!-- Payment & Delivery Selectors -->
+            <div class="space-y-2 text-xs">
+                <div>
+                    <label class="block text-slate-300 font-bold mb-1">付款方式：</label>
+                    <select id="checkout-payment-method" onchange="updateCartPaymentInfo()" class="w-full bg-white/20 border border-white/30 rounded-lg px-3 py-1.5 text-white focus:outline-none focus:border-cyan-400">
+                        <option value="購不到幣全額支付" class="bg-slate-800 text-amber-300 font-bold">🪙 使用購不到幣全額支付 (1幣=NT$1)</option>
+                        <option value="信用卡付款" class="bg-slate-800 text-white">💳 信用卡付款</option>
+                        <option value="LINE Pay" class="bg-slate-800 text-white">📱 LINE Pay / 行動支付</option>
+                        <option value="超商取貨付款" class="bg-slate-800 text-white">🏪 超商取貨付款</option>
+                        <option value="ATM 轉帳" class="bg-slate-800 text-white">🏦 ATM 網路轉帳</option>
+                    </select>
+                </div>
+                <div id="cart-coin-status-hint" class="text-[11px] px-2.5 py-1.5 rounded-lg bg-white/10 text-cyan-200">
+                    <!-- Dynamic hint injected by JS -->
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-bold mb-1">配送方式：</label>
+                    <select id="checkout-shipping-method" class="w-full bg-white/20 border border-white/30 rounded-lg px-3 py-1.5 text-white focus:outline-none focus:border-cyan-400">
+                        <option value="購不到門市" class="bg-slate-800 text-white">🏬 購不到門市</option>
+                        <option value="購不到門市(隔秒到貨)" class="bg-slate-800 text-white">⚡ 購不到門市(隔秒到貨)</option>
+                        <option value="宅配到府" class="bg-slate-800 text-white">🚛 宅配到府 (黑貓/新竹物流)</option>
+                        <option value="超商取貨" class="bg-slate-800 text-white">🏪 超商取貨 (7-11/全家)</option>
+                        <option value="郵寄包裹" class="bg-slate-800 text-white">📦 郵寄包裹</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-between text-sm pt-2">
+                <span class="text-slate-300">總計金額：</span>
+                <span id="cart-total-price" class="font-extrabold text-amber-300 text-lg">NT$0</span>
+            </div>
+            <button onclick="checkoutCart()" class="glossy-primary w-full py-3 rounded-xl font-bold shadow-lg transition">
+                確認結帳去 <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Click-to-Earn Mini-Game Modal -->
+    <div id="game-modal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
+        <div class="glass-panel-dark max-w-3xl w-full rounded-2xl p-5 sm:p-6 relative shadow-2xl border border-cyan-400/60 text-white max-h-[92vh] overflow-y-auto space-y-5">
+            <button onclick="closeGameModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-red-500 flex items-center justify-center text-white transition z-20"><i class="fa-solid fa-xmark"></i></button>
+
+            <!-- Game Header & Live Stats -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/20 pb-4 pr-8">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/30 text-emerald-200 border border-emerald-400/50">Frutiger Aero Mini-Game</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
+                        <i class="fa-solid fa-money-bill-wave text-emerald-400"></i> 購不到幣點鈔大亨
+                    </h3>
+                    <p class="text-xs text-cyan-200">點擊中心鈔票賺取「購不到幣」，可用於升級速度或直接購買商城商品！</p>
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button type="button" id="game-sound-toggle-btn" onclick="toggleGameSound()" class="glossy-btn px-3 py-2 rounded-xl text-xs font-extrabold text-slate-900 flex items-center gap-1.5 shadow" title="切換遊戲音效">
+                        <i id="game-sound-icon" class="fa-solid fa-volume-high text-cyan-700"></i>
+                        <span id="game-sound-text">音效開啟</span>
+                    </button>
+                    <div class="bg-black/50 border border-amber-400/50 rounded-xl px-4 py-2 text-right">
+                        <p class="text-[11px] text-amber-200 font-bold">目前購不到幣餘額</p>
+                        <p class="text-2xl font-black font-mono text-amber-300"><span id="game-coin-balance">0</span> <span class="text-xs font-sans">枚</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Game Layout: Left Banknote Clicker + Right Upgrades -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <!-- Center/Left Clickable Banknote Area -->
+                <div class="md:col-span-6 flex flex-col items-center justify-center bg-gradient-to-b from-sky-900/40 to-emerald-900/40 rounded-2xl p-6 border border-white/25 relative overflow-hidden min-h-[270px]" id="banknote-stage">
+                    <!-- Decorative Aero Rings -->
+                    <div class="absolute w-52 h-52 rounded-full border border-cyan-300/20 animate-ping pointer-events-none" style="animation-duration: 3.5s;"></div>
+                    <div class="absolute w-64 h-64 rounded-full border border-emerald-300/15 pointer-events-none"></div>
+
+                    <!-- Clickable 3D Glossy Banknote -->
+                    <button type="button" onclick="clickBanknote(event)" class="banknote-3d relative w-64 h-32 rounded-2xl border-2 border-white/90 p-3 flex flex-col justify-between cursor-pointer select-none focus:outline-none group">
+                        <!-- Glossy Top Highlight -->
+                        <div class="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/45 to-transparent rounded-t-xl pointer-events-none"></div>
+                        
+                        <div class="flex justify-between items-start z-10 w-full">
+                            <span class="text-[10px] font-black tracking-widest uppercase bg-black/35 px-2 py-0.5 rounded text-emerald-100 border border-white/30">AERO CENTRAL BANK</span>
+                            <span class="font-mono font-black text-sm text-amber-200 drop-shadow">1 購不到幣</span>
+                        </div>
+
+                        <div class="flex items-center justify-center space-x-2 z-10 my-auto">
+                            <div class="w-10 h-10 rounded-full bg-white/25 border border-white/70 flex items-center justify-center shadow-inner">
+                                <i class="fa-solid fa-droplet text-cyan-100 text-lg group-hover:scale-110 transition-transform"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-lg font-black tracking-wider text-white drop-shadow">購不到鈔票</p>
+                                <p class="text-[10px] text-cyan-100 font-bold">點我立即印鈔 +<span id="game-per-click-label">1</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-end z-10 w-full text-[9px] font-mono text-emerald-100/90">
+                            <span>NO. 2000-2026-AERO</span>
+                            <span>VALID IN STORE</span>
+                        </div>
+                    </button>
+
+                    <!-- Speed Telemetry Pill -->
+                    <div class="mt-5 grid grid-cols-2 gap-2 w-full text-center text-xs">
+                        <div class="bg-black/40 border border-white/20 rounded-lg py-1.5 px-2">
+                            <span class="text-slate-300 block text-[10px]">每次點擊收益</span>
+                            <span class="font-bold text-amber-300 font-mono">+<span id="stat-click-power">1</span> 枚</span>
+                        </div>
+                        <div class="bg-black/40 border border-white/20 rounded-lg py-1.5 px-2">
+                            <span class="text-slate-300 block text-[10px]">自動印鈔速度</span>
+                            <span class="font-bold text-emerald-300 font-mono">+<span id="stat-auto-rate">0</span> 枚/秒</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Upgrades Shop -->
+                <div class="md:col-span-6 space-y-3">
+                    <h4 class="text-sm font-extrabold text-cyan-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-angles-up text-amber-400"></i> 升級印鈔速度 (Speed Upgrades)
+                    </h4>
+                    <div id="game-upgrades-list" class="space-y-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Frutiger Aero Pinball / Pachinko Mini-Game Modal -->
+    <div id="pinball-modal" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
+        <div class="glass-panel-dark max-w-3xl w-full rounded-2xl p-4 sm:p-6 relative shadow-2xl border border-cyan-400/70 text-white max-h-[94vh] overflow-y-auto space-y-4">
+            <button onclick="closePinballModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-red-500 flex items-center justify-center text-white transition z-20"><i class="fa-solid fa-xmark"></i></button>
+
+            <!-- Pinball Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/20 pb-3 pr-8">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/30 text-cyan-200 border border-cyan-400/50">Frutiger Aero Arcade</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
+                        <i class="fa-solid fa-bowling-ball text-cyan-300"></i> 琉璃水滴彈珠檯
+                    </h3>
+                    <p class="text-xs text-cyan-200">選擇單顆投幣金額並看準時機按下發射！撞擊發光水滴與落入底部高倍率軌道即可贏得大獎！</p>
+                </div>
+                <div class="bg-black/50 border border-amber-400/50 rounded-xl px-4 py-2 text-right shrink-0">
+                    <p class="text-[11px] text-amber-200 font-bold">目前購不到幣餘額</p>
+                    <p class="text-xl sm:text-2xl font-black font-mono text-amber-300"><span id="pinball-coin-balance">0</span> <span class="text-xs font-sans">枚</span></p>
+                </div>
+            </div>
+
+            <!-- Pinball Board & Controls Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                <!-- Canvas Board -->
+                <div class="md:col-span-7 flex flex-col items-center">
+                    <div class="relative rounded-xl overflow-hidden border-2 border-cyan-300/80 shadow-[0_0_30px_rgba(34,211,238,0.35)] bg-gradient-to-b from-[#06283d] via-[#0b4668] to-[#083344] w-full max-w-[360px]">
+                        <canvas id="pinball-canvas" width="360" height="440" class="w-full h-auto block cursor-pointer rounded-xl"></canvas>
+                        <div id="pinball-last-win" class="absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-black/70 border border-amber-300/70 text-xs font-extrabold text-amber-300 whitespace-nowrap pointer-events-none shadow-lg backdrop-blur-md">
+                            看準時機點擊按鈕掉落彈珠！
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Control Console -->
+                <div class="md:col-span-5 space-y-3.5 bg-white/5 p-4 rounded-2xl border border-white/15">
+                    <div>
+                        <label class="block text-xs font-extrabold text-cyan-200 mb-1.5">1. 選擇單發投入購不到幣：</label>
+                        <div class="grid grid-cols-4 gap-1.5" id="pinball-bet-buttons">
+                            <button type="button" onclick="setPinballBet(10)" data-bet="10" class="pinball-bet-btn py-1.5 rounded-lg text-xs font-extrabold bg-cyan-500 text-white border border-cyan-200 shadow">10 枚</button>
+                            <button type="button" onclick="setPinballBet(50)" data-bet="50" class="pinball-bet-btn py-1.5 rounded-lg text-xs font-extrabold bg-white/15 text-slate-200 border border-white/20 hover:bg-white/25">50 枚</button>
+                            <button type="button" onclick="setPinballBet(100)" data-bet="100" class="pinball-bet-btn py-1.5 rounded-lg text-xs font-extrabold bg-white/15 text-slate-200 border border-white/20 hover:bg-white/25">100 枚</button>
+                            <button type="button" onclick="setPinballBet(500)" data-bet="500" class="pinball-bet-btn py-1.5 rounded-lg text-xs font-extrabold bg-white/15 text-slate-200 border border-white/20 hover:bg-white/25">500 枚</button>
+                        </div>
+                    </div>
+
+                    <!-- Drop Timing Gauge -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs font-bold">
+                            <span class="text-cyan-200">2. 頂部發射器位置 (左右擺動)：</span>
+                            <span id="pinball-power-text" class="text-amber-300 font-mono">瞄準中</span>
+                        </div>
+                        <div class="w-full h-3 bg-black/50 rounded-full overflow-hidden border border-white/30 relative">
+                            <div id="pinball-power-bar" class="absolute top-0 bottom-0 w-8 bg-cyan-400 rounded-full transition-all duration-75 shadow-[0_0_10px_#22d3ee]" style="left: 50%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Big Drop Button -->
+                    <button type="button"
+                        onclick="dropPinball()"
+                        class="glossy-primary w-full py-3.5 rounded-xl font-black text-base shadow-xl flex items-center justify-center gap-2 select-none active:scale-95 transition-transform">
+                        <i class="fa-solid fa-arrow-down-long text-amber-300"></i>
+                        <span>看準時機！點擊投擲彈珠</span>
+                    </button>
+
+                    <!-- Quick Free Relief Button if broke -->
+                    <div class="pt-1 border-t border-white/15 flex items-center justify-between text-[11px]">
+                        <span class="text-slate-300">沒有購不到幣了嗎？</span>
+                        <button type="button" onclick="claimPinballReliefCoins()" class="text-amber-300 hover:text-amber-200 font-extrabold underline">
+                            <i class="fa-solid fa-gift mr-1"></i>領取 50 枚體驗幣
+                        </button>
+                    </div>
+
+                    <!-- Multiplier Legend -->
+                    <div class="bg-black/40 rounded-xl p-3 border border-white/15 space-y-1.5 text-[11px]">
+                        <p class="font-extrabold text-cyan-200"><i class="fa-solid fa-trophy text-amber-400 mr-1"></i>底部軌道倍率說明：</p>
+                        <div class="grid grid-cols-5 gap-1 text-center font-mono font-black">
+                            <span class="bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 rounded py-1">2x</span>
+                            <span class="bg-sky-500/30 text-sky-200 border border-sky-400/40 rounded py-1">0.5x</span>
+                            <span class="bg-amber-500/40 text-amber-200 border border-amber-300/60 rounded py-1">10x</span>
+                            <span class="bg-sky-500/30 text-sky-200 border border-sky-400/40 rounded py-1">0.5x</span>
+                            <span class="bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 rounded py-1">2x</span>
+                        </div>
+                        <p class="text-[10px] text-slate-300">✨ 撞擊場中央「琉璃水滴氣泡」每顆額外 +2 枚購不到幣！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="notification-box" class="fixed bottom-10 right-6 glass-panel-dark text-white px-5 py-3 rounded-xl shadow-2xl border border-sky-400/50 flex items-center space-x-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50">
+        <div class="w-8 h-8 rounded-full bg-sky-500/30 flex items-center justify-center text-cyan-300 border border-sky-400">
+            <i class="fa-solid fa-bell"></i>
+        </div>
+        <div>
+            <p class="text-xs font-bold text-sky-300">系統通知 Notification</p>
+            <p id="notification-text" class="text-sm font-medium">提示訊息內容</p>
+        </div>
+    </div>
+
+    <!-- Data & Script logic -->
+    <script>
+        // Synthesized Frutiger Aero Original BGM Sequencer (Web Audio API)
+        let bgmAudioCtx = null;
+        let bgmMasterGain = null;
+        let isBgmPlaying = false;
+        let bgmVolume = 50;
+        let bgmLoopTimer = null;
+        let bgmStepIndex = 0;
+
+        // Expanded 2-Minute Ultra-Long Dreamy Aero Piano & Pad Theme (Rich Multi-Phrase Progression - ~120s Extended Version)
+        const BGM_TRACK_DREAMY = [
+            // Phrase 1: Crystal Opening & Gentle Awakening
+            { notes: [349.23, 523.25, 659.25], pad: [174.61, 261.63, 329.63], dur: 0.45, bell: 1740.00 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [659.25], dur: 0.45 },
+            { notes: [523.25], dur: 0.45 },
+            { notes: [659.25, 880.00], dur: 0.45, bell: 2093.00 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [659.25], dur: 0.90 },
+            { notes: [392.00, 587.33, 783.99], pad: [196.00, 293.66, 392.00], dur: 0.45, bell: 2349.32 },
+            { notes: [880.00], dur: 0.45 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [659.25], dur: 0.45 },
+            { notes: [587.33, 987.77], dur: 0.45, bell: 2637.02 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [659.25], dur: 0.90 },
+            // Phrase 2: Expanding Air Flow & Water Droplet Arpeggios
+            { notes: [440.00, 523.25, 659.25], pad: [220.00, 261.63, 329.63], dur: 0.45, bell: 2217.46 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [880.00], dur: 0.45 },
+            { notes: [1046.50], dur: 0.45 },
+            { notes: [987.77], dur: 0.45 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [659.25], dur: 0.90 },
+            { notes: [523.25, 659.25, 783.99], pad: [130.81, 196.00, 293.66], dur: 0.45, bell: 1975.53 },
+            { notes: [587.33], dur: 0.45 },
+            { notes: [659.25], dur: 0.45 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [659.25], dur: 0.90 },
+            { notes: [523.25], dur: 0.90 },
+            // Phrase 3: Deep Atmospheric Melancholy & Hope
+            { notes: [587.33, 880.00], pad: [146.83, 220.00, 349.23], dur: 0.45, bell: 2349.32 },
+            { notes: [987.77], dur: 0.45 },
+            { notes: [880.00], dur: 0.45 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [659.25, 880.00], dur: 0.45, bell: 2093.00 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [659.25], dur: 0.90 },
+            { notes: [349.23, 523.25, 659.25], pad: [174.61, 261.63, 329.63], dur: 0.90, bell: 2637.02 },
+            // Phrase 4: Soothing Crystal Arpeggio Resolution
+            { notes: [783.99, 1046.50], pad: [196.00, 293.66, 392.00], dur: 0.45, bell: 3135.96 },
+            { notes: [1174.66], dur: 0.45 },
+            { notes: [1046.50], dur: 0.45 },
+            { notes: [880.00], dur: 0.45 },
+            { notes: [783.99, 987.77], dur: 0.90, bell: 2637.02 },
+            { notes: [523.25, 659.25, 783.99], pad: [130.81, 261.63, 392.00], dur: 0.90, bell: 2093.00 },
+            // Phrase 5: Ethereal Water Drop Harmony (Extended Section A)
+            { notes: [659.25, 987.77, 1318.51], pad: [164.81, 246.94, 329.63], dur: 0.45, bell: 3520.00 },
+            { notes: [1174.66], dur: 0.45 },
+            { notes: [1046.50], dur: 0.45 },
+            { notes: [880.00], dur: 0.45 },
+            { notes: [783.99, 1174.66], dur: 0.45, bell: 2637.02 },
+            { notes: [987.77], dur: 0.45 },
+            { notes: [1046.50], dur: 1.20 },
+            { notes: [392.00, 587.33, 783.99], pad: [196.00, 293.66, 392.00], dur: 0.45, bell: 2349.32 },
+            { notes: [659.25], dur: 0.45 },
+            { notes: [523.25], dur: 0.45 },
+            { notes: [440.00], dur: 0.45 },
+            { notes: [523.25, 783.99], pad: [130.81, 220.00, 329.63], dur: 1.50, bell: 2093.00 },
+            // Phrase 6: Radiant Aero Sky Atmosphere (Extended Section B - New 60s Flow)
+            { notes: [523.25, 659.25, 1046.50], pad: [130.81, 261.63, 392.00], dur: 0.45, bell: 3135.96 },
+            { notes: [1174.66], dur: 0.45 },
+            { notes: [1318.51], dur: 0.45 },
+            { notes: [1046.50], dur: 0.45 },
+            { notes: [880.00, 1174.66], dur: 0.45, bell: 2637.02 },
+            { notes: [987.77], dur: 0.45 },
+            { notes: [783.99], dur: 0.90 },
+            { notes: [349.23, 659.25, 880.00], pad: [174.61, 261.63, 349.23], dur: 0.45, bell: 3520.00 },
+            { notes: [987.77], dur: 0.45 },
+            { notes: [1046.50], dur: 0.45 },
+            { notes: [1174.66], dur: 0.45 },
+            { notes: [1318.51], dur: 0.90, bell: 4186.01 },
+            { notes: [1046.50], dur: 0.90 },
+            // Phrase 7: Serene Flow & Smooth Loop Return
+            { notes: [440.00, 523.25, 783.99], pad: [220.00, 261.63, 329.63], dur: 0.45, bell: 2637.02 },
+            { notes: [880.00], dur: 0.45 },
+            { notes: [783.99], dur: 0.45 },
+            { notes: [659.25], dur: 0.45 },
+            { notes: [523.25, 659.25], dur: 0.90, bell: 2093.00 },
+            { notes: [349.23, 523.25, 659.25], pad: [174.61, 261.63, 329.63], dur: 1.80, bell: 1740.00 }
+        ];
+
+        function initBgmAudio() {
+            if (!bgmAudioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return false;
+                bgmAudioCtx = new AudioContextClass();
+                bgmMasterGain = bgmAudioCtx.createGain();
+                bgmMasterGain.gain.setValueAtTime((bgmVolume / 100) * 0.35, bgmAudioCtx.currentTime);
+                bgmMasterGain.connect(bgmAudioCtx.destination);
+            }
+            if (bgmAudioCtx.state === 'suspended') {
+                bgmAudioCtx.resume();
+            }
+            return true;
+        }
+
+        function triggerPianoStep(step) {
+            if (!bgmAudioCtx || !bgmMasterGain) return;
+            const now = bgmAudioCtx.currentTime;
+
+            if (step.pad) {
+                step.pad.forEach(freq => {
+                    const padOsc = bgmAudioCtx.createOscillator();
+                    const padGain = bgmAudioCtx.createGain();
+                    padOsc.type = 'sine';
+                    padOsc.frequency.setValueAtTime(freq, now);
+
+                    padGain.gain.setValueAtTime(0.001, now);
+                    padGain.gain.linearRampToValueAtTime(0.07, now + 0.35);
+                    padGain.gain.exponentialRampToValueAtTime(0.0008, now + 2.8);
+
+                    padOsc.connect(padGain);
+                    padGain.connect(bgmMasterGain);
+                    padOsc.start(now);
+                    padOsc.stop(now + 2.9);
+                });
+            }
+
+            if (step.bell) {
+                const bellOsc = bgmAudioCtx.createOscillator();
+                const bellGain = bgmAudioCtx.createGain();
+                bellOsc.type = 'sine';
+                bellOsc.frequency.setValueAtTime(step.bell, now);
+
+                bellGain.gain.setValueAtTime(0.001, now);
+                bellGain.gain.exponentialRampToValueAtTime(0.065, now + 0.01);
+                bellGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.45);
+
+                bellOsc.connect(bellGain);
+                bellGain.connect(bgmMasterGain);
+                bellOsc.start(now);
+                bellOsc.stop(now + 0.48);
+            }
+
+            step.notes.forEach(freq => {
+                const osc = bgmAudioCtx.createOscillator();
+                const overtone = bgmAudioCtx.createOscillator();
+                const noteGain = bgmAudioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+
+                overtone.type = 'sine';
+                overtone.frequency.setValueAtTime(freq * 2, now);
+
+                const overtoneGain = bgmAudioCtx.createGain();
+                overtoneGain.gain.setValueAtTime(0.16, now);
+
+                noteGain.gain.setValueAtTime(0.001, now);
+                noteGain.gain.exponentialRampToValueAtTime(0.26, now + 0.018);
+                noteGain.gain.exponentialRampToValueAtTime(0.0008, now + step.dur * 2.1);
+
+                osc.connect(noteGain);
+                overtone.connect(overtoneGain);
+                overtoneGain.connect(noteGain);
+                noteGain.connect(bgmMasterGain);
+
+                osc.start(now);
+                overtone.start(now);
+                osc.stop(now + step.dur * 2.2);
+                overtone.stop(now + step.dur * 2.2);
+            });
+        }
+
+        function scheduleNextBgmStep() {
+            if (!isBgmPlaying) return;
+            const step = BGM_TRACK_DREAMY[bgmStepIndex % BGM_TRACK_DREAMY.length];
+            triggerPianoStep(step);
+            bgmStepIndex = (bgmStepIndex + 1) % BGM_TRACK_DREAMY.length;
+            bgmLoopTimer = setTimeout(scheduleNextBgmStep, step.dur * 1000);
+        }
+
+        function changeBgmVolume(val) {
+            bgmVolume = parseInt(val, 10);
+            const volText = document.getElementById('bgm-vol-text');
+            const volIcon = document.getElementById('bgm-vol-icon');
+            if (volText) volText.innerText = `${bgmVolume}%`;
+            if (volIcon) {
+                if (bgmVolume === 0) {
+                    volIcon.className = 'fa-solid fa-volume-xmark text-red-400 text-xs shrink-0';
+                } else if (bgmVolume < 50) {
+                    volIcon.className = 'fa-solid fa-volume-low text-cyan-300 text-xs shrink-0';
+                } else {
+                    volIcon.className = 'fa-solid fa-volume-high text-cyan-300 text-xs shrink-0';
+                }
+            }
+            if (bgmMasterGain && bgmAudioCtx) {
+                bgmMasterGain.gain.setTargetAtTime((bgmVolume / 100) * 0.35, bgmAudioCtx.currentTime, 0.05);
+            }
+            if (!isBgmPlaying && bgmVolume > 0) {
+                isBgmPlaying = true;
+                scheduleNextBgmStep();
+            }
+        }
+
+        // Auto-start dreamy piano BGM immediately on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (initBgmAudio() && !isBgmPlaying && bgmVolume > 0) {
+                    isBgmPlaying = true;
+                    scheduleNextBgmStep();
+                }
+            }, 250);
+        });
+
+        document.addEventListener('click', function autoStartBgmOnce() {
+            if (!isBgmPlaying && bgmVolume > 0) {
+                isBgmPlaying = true;
+                scheduleNextBgmStep();
+            }
+            document.removeEventListener('click', autoStartBgmOnce);
+        }, { once: true });
+
+        // Preset Avatars for Frutiger Aero style
+        const presetAvatars = [
+            "https://preview.redd.it/free-custom-frutiger-aero-pfps-v0-ju4lmpuuemoe1.png?width=500&format=png&auto=webp&s=018ead0391e8c84f2671f093332e30ecab232b5c",
+            "https://i.redd.it/1l0kubf3gmoe1.png",
+            "https://i.redd.it/free-custom-frutiger-aero-pfps-v0-nwq3ne0qgmoe1.png?width=500&format=png&auto=webp&s=e1a3ff28760ba96a975f8238f9580990a393cf73",
+            "https://i.redd.it/3ru31stvbmoe1.png",
+            "https://preview.redd.it/free-custom-frutiger-aero-pfps-v0-yt1qw3pmamoe1.png?width=500&format=png&auto=webp&s=50f699805856becb7ed17f4b6d2d39d158857bd0",
+            "https://i.redd.it/yypyuzwgnmoe1.png"
+        ];
+
+        // Market-realistic pricing catalog mapping
+        function buildFullCatalog() {
+            const list = [];
+            let idCounter = 101;
+
+            // 1. 食品飲料 (24件)
+            const foods = [
+                { name: "經典特調氣泡水 (6入)", base: 220, offer: 180, image: "https://b2eimg.pxec.com.tw/00146993/0945330a9ca84c928443848ebf5ebfd8.png" },
+                { name: "嚴選手作蒟蒻乾", base: 150, offer: 120, image: "https://down-tw.img.susercontent.com/file/tw-11134207-820l5-mnu1pwm1l3wge8" },
+                { name: "極品冷壓黑咖啡禮盒", base: 580, offer: 490, image: "https://www.haaya.com.tw/wp-content/uploads/2023/07/%E7%B6%93%E5%85%B824%E5%85%A5-CL02.jpg" },
+                { name: "濃郁黑巧克力禮盒 75%", base: 380, offer: 320, image: "https://hk.venchi.com/cdn/shop/files/951ff36a3fa48216a7e9643520695903c5e5e2c0_116473_000_001.jpg?v=1793916508" },
+                { name: "宇治抹茶拿鐵粉", base: 320, offer: 260, image: "https://cdn-general.cybassets.com/media/W1siZiIsIjI1MzIyL3Byb2R1Y3RzLzY3ODI1MDMwLzE3Nzg5MjQ5MjZfYTZkODljZTVkOTI1ZWJhNWU4MzcucG5nIl0sWyJwIiwidGh1bWIiLCI2MDB4NjAwIl1d.png?sha=bb091fb542da290a" },
+                { name: "日式海苔綜合米果", base: 180, offer: 150, image: "https://cdn.store-assets.com/s/982339/i/106519874.jpeg?width=1024" },
+                { name: "頂級有機果乾綜合包", base: 350, offer: 280, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3qgCTEFG-VaDq2FToksL4Y4No3kcgTcOSnwrz5fMqHzSSJ5sk60LD-_hH&s=10" },
+                { name: "高山烏龍茶葉禮盒", base: 980, offer: 790, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9hM0WyrM8nIvgGKDxQyBVyKdqjrsDTfEtXrU0mg0ZZA&s=10" },
+                { name: "夢幻盛開手工棉花糖", base: 190, offer: 150, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ2pdtNyX1nBN7YdYuDeH4rAJdoSNctjN2_Ul_8VPY6g&s=10" },
+                { name: "酪梨堅果能量奶昔", base: 260, offer: 210, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd6XlexyCqZPeXcWbL43kV5scJ5BCqbikcSYXZKJVW5g&s=10" },
+                { name: "嚴選綜合堅果家庭包", base: 520, offer: 420, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrz_DmsOeGAt6ZObvdKVmTEAm4hkNuWZnVkCj0YCwYDg&s=10" },
+                { name: "古早味手工黑糖磚", base: 220, offer: 180, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXvdTuus2_OTVs5LZNX2z_78U73qspDX7FASU2OADd-g&s=10" },
+                { name: "凍乾水果脆餅禮盒", base: 390, offer: 310, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZFM-VjKrKMD-U6R7_GO62L3bRALuOXporxlxVvbE8nw&s=10" },
+                { name: "有機燕麥植物奶 6入", base: 320, offer: 260, image: "https://cdn1-next.cybassets.com/media/W1siZiIsIjE5OTA4L3Byb2R1Y3RzLzM0NjcwMzUyLzE3Nzc5NjUwNDVfM2Q5ODFkZTFkMjRiNzFjM2Q1MmYuanBlZyJdLFsicCIsInRodW1iIiwiNDgweDQ4MCJdXQ.jpeg?sha=de489c63f300fce0" },
+                { name: "冰淬冷泡高山茶 12包", base: 280, offer: 220, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvbQefdVQV3oF_zMjoWwDJoWBDH1Mfh16BQXFKEYvGOw&s=10" },
+                { name: "特濃英式奶茶粉", base: 250, offer: 199, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMq3_XL0hU1C7kjH4Pjfyiu_X5rysyKhe1R74msw6Dlg&s=10" },
+                { name: "晶瑩精選百花蜜", base: 650, offer: 520, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeEcZjePr-hIZ6w5CbF3wArk9isq4TYrRfY1VcrILVnQ&s=10" },
+                { name: "海鹽焦糖手作餅乾", base: 220, offer: 180, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5kbX_nSi1L4sH7M7b0DpNQI7L7wfYOkWHtSsK_lKVYw&s=10" },
+                { name: "低卡高蛋白能量棒", base: 450, offer: 360, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc95Z_aI4k2YAVv9mhYShPiPue8_su3uQ1iin9xSTL4Q&s=10" },
+                { name: "百香果濃縮果萃汁", base: 290, offer: 230, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfzuG3SDoYGJOanw7hebfkhpYxTAB8EmTcK_EU7ZTW1g&s=10" },
+                { name: "微甜手沖黑糖珍珠粉圓", base: 180, offer: 140, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQO5f-Tw5t9TSWCuEL6fWZLW2yw_34Tg-yIhDJj-FTY7Q&s=10" },
+                { name: "義式香草起司蘇打餅", base: 160, offer: 128, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcqWyiufxYIowv8_G33C31ed5yVoiQeNiOdVWQQxA1YA&s=10" },
+                { name: "冷萃柚子蜜風味紅茶", base: 260, offer: 210, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2hE9oW2fliZ3QXlaseAiVc7YzIoyAYsU2bzdRPZH0Tw&s=10" },
+                { name: "純手工慢磨黑芝麻糊", base: 350, offer: 280, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiBUuXh7HxNX-lr-f2WZ1lOMuuRlpnfm2TGXN4dbKDgg&s=10" }
+            ];
+
+            // 2. 家居生活 (25件)
+            const homes = [
+                { name: "Frutiger Aero 琉璃感桌燈", base: 1580, offer: 1280, image: "https://i.etsystatic.com/63700627/r/il/5656e2/8017666790/il_fullxfull.8017666790_n70f.jpg" },
+                { name: "人體工學記憶枕", base: 1280, offer: 980, image: "https://www.awakeliving.com/cdn/shop/files/product-ergo_memory-pillow-1-260930.webp?v=1790745202&width=2048" },
+                { name: "陶瓷餐具 8 件組", base: 1880, offer: 1480, image: "https://img.yec.tw/zp/MerchandiseImages/0F8E3C2D81-SP-11714544.jpg" },
+                { name: "極簡香氛水氧機", base: 990, offer: 790, image: "https://img.shoplineapp.com/media/image_clips/6a1e92a0887c3951a045e177/original.png?1780388511=&owner_id=620c6f83e0f441004dad6318" },
+                { name: "雲朵超吸水地墊", base: 390, offer: 290, image: "https://down-tw.img.susercontent.com/file/tw-11134207-820l7-mq7e4fvo76do13" },
+                { name: "雙層真空保溫瓶 500ml", base: 680, offer: 490, image: "https://img.pchome.com.tw/cs/items/DEBWG9A900B34VL/000001_1610089082.jpg" },
+                { name: "北歐風簡約客廳地毯", base: 2200, offer: 1680, image: "https://tshop.r10s.com/20d/c1d/b838/2bec/c006/f403/6e60/11baecb3a50242ac110003.jpg?_ex=486x486" },
+                { name: "草本舒緩香氛蠟燭", base: 580, offer: 450, image: "https://cdn02.pinkoi.com/product/v6EFdy3G/0/2/640x530.jpg" },
+                { name: "多功能不沾電烤盤", base: 2480, offer: 1880, image: "https://img.yec.tw/zp/MerchandiseImages/A0853F3358-Product-31637775.jpg" },
+                { name: "智能恆溫暖杯墊", base: 490, offer: 390, image: "https://shoplineimg.com/5d52c4cef982a4000166da12/6972cbba1058ca24eaf1cb2e/1080x.jpg?" },
+                { name: "智能感應防臭垃圾桶", base: 1180, offer: 890, image: "https://img2.momoshop.com.tw/goodsimg/0015/313/118/spec/15313118_01_001_R.jpg?t=1779982141" },
+                { name: "復古木紋面紙收納盒", base: 390, offer: 290, image: "https://mall.iopenmall.tw/website/uploads_product/website_14481/P1448101324426_3_19810481.jpg?hash=1982" },
+                { name: "高遮光全景防曬窗簾", base: 1480, offer: 1180, image: "https://thumbnail.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/8d21/8cadd10561fb8b5148653ba7f9cb4f1c49fea1e864a93afd626d3ca05f16.png" },
+                { name: "雲朵 Lazy Boy 懶人沙發", base: 4980, offer: 3980, image: "https://down-tw.img.susercontent.com/file/sg-11134201-7rfht-m98kv4bbxtiha8" },
+                { name: "獨立筒護脊彈簧床墊", base: 11800, offer: 8800, image: "https://img.pchome.com.tw/cs/items/DEATSUA900HRNFY/000001_1789620684.jpg?width=640" },
+                { name: "廚房多功能切菜神器", base: 350, offer: 260, image: "https://media.etmall.com.tw/nximg/004680/4680607/4680607_xxl.jpg?t=19145340581" },
+                { name: "磁吸懸浮萬年曆", base: 880, offer: 680, image: "https://img.alicdn.com/imgextra/i2/2219533501979/O1CN01iSA6gY1QUQti6o4HE_!!2219533501979.jpg" },
+                { name: "電動升降人體工學桌", base: 15800, offer: 12800, image: "https://img.yec.tw/zp/MerchandiseImages/362A0AAB42-SP-23719986.jpg" },
+                { name: "日式手編竹編收納籃", base: 550, offer: 420, image: "https://down-tw.img.susercontent.com/file/sg-11134201-81zww-mn1n5okxroxs64" },
+                { name: "陶瓷輕量抗黏炒鍋具組", base: 2880, offer: 2280, image: "https://media.etmall.com.tw/nximg/007935/7935244/7935244_xxl.jpg?t=22742456994" },
+                { name: "全自動微電腦膠囊咖啡機", base: 5680, offer: 4580, image: "https://img.sopower.com.tw/g_pic_p1_20260614010904.png" },
+                { name: "溫潤陶瓷花瓶裝飾組", base: 850, offer: 650, image: "https://media.etmall.com.tw/nximg/00100007048/100007048330/100007048330_xxl.jpg?t=22791176710" },
+                { name: "折疊便攜伸縮收納椅", base: 450, offer: 350, image: "https://img.pchome.com.tw/cs/items/DQCE1FA900K94LP/000001_1784881777.jpg?width=640" },
+                { name: "極細密防塵防蟎包床單", base: 1680, offer: 1280, image: "https://cdn-general.cybassets.com/media/W1siZiIsIjIwMDgzL3Byb2R1Y3RzLzM2OTU3NTgwLzE3OTE4NjM2MDhfZTUyZThlZjFkYTU0NWQxMWM3ZGYucG5nIl0sWyJwIiwidGh1bWIiLCIyMDQ4eDIwNDgiXV0.png?sha=9a94dc38bb0c1c5d" },
+                { name: "質感金屬靜音壁掛鐘", base: 780, offer: 580, image: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTTHNcuAJEWRPhqtVz8lwYVNbkcDBn_E_M0UJycErMN2HWV_1C671sWTphxN3-_iCuRkPsfriltSgFL9Xqqxhbj2kRlq3HMyg" }
+            ];
+
+            // 3. 電子產品 (22件)
+            const electronics = [
+                { name: "iPhone 13 128GB", base: 22900, offer: 19900 },
+                { name: "智能運動手錶 Pro", base: 7990, offer: 6490 },
+                { name: "輕薄高效能筆記型電腦", base: 32900, offer: 27900 },
+                { name: "無線主動降噪耳機", base: 5490, offer: 4290 },
+                { name: "TWS-K107 藍牙耳機", base: 490, offer: 290 },
+                { name: "80W 氮化鎵極速快充組", base: 1090, offer: 850 },
+                { name: "RGB 客製化機械鍵盤", base: 2980, offer: 2380 },
+                { name: "27吋 4K HDR 無邊框螢幕", base: 10900, offer: 8690 },
+                { name: "復古 CCD 數位相機", base: 3980, offer: 3180 },
+                { name: "三軸手持智能穩定器", base: 4280, offer: 3480 },
+                { name: "便攜露營高清投影機", base: 6800, offer: 5280 },
+                { name: "無線充磁吸行動電源 10000mAh", base: 1280, offer: 980 },
+                { name: "人體工學垂直無線滑鼠", base: 980, offer: 750 },
+                { name: "主動式觸控電容筆", base: 1480, offer: 1180 },
+                { name: "多合一高速 Type-C 集線器", base: 1080, offer: 850 },
+                { name: "智慧家庭 AI 音響", base: 2180, offer: 1680 },
+                { name: "極速 2TB 固態行動硬碟", base: 5280, offer: 4180 },
+                { name: "迷你復古便攜藍牙喇叭", base: 880, offer: 680 },
+                { name: "高畫質全景視訊攝影機", base: 1880, offer: 1480 },
+                { name: "超薄無線充電電競滑鼠墊", base: 1180, offer: 890 },
+                { name: "無線電競遊戲手把", base: 1580, offer: 1250 },
+                { name: "Wi-Fi 6 雙頻高速路由器", base: 2680, offer: 2150 }
+            ];
+
+            // 4. 服飾鞋包 (21件)
+            const clothesImages = [
+                "https://i2.momoshop.com.tw/1730178228/goodsimg/0013/392/635/13392635_R2_m.webp",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ86r3C5Dk2SHY0iFvxGglRsKAyg4qJ2wTANEbR8nnYpXgma4WfNLXzSDrc&s=10",
+                "https://lan-chui.org.tw/wp-content/uploads/2025/02/1Q8A2937.jpg",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8kEWGwHoz1rLKOFoDoAksxak-jreeiwhd_VOYVRf2HS4Dmap-Cdj2_Fk&s=10"
+            ];
+
+            const clothes = [
+                { name: "Nike 潮流運動鞋", base: 3880, offer: 3100 },
+                { name: "時尚皮革雙肩背包", base: 2180, offer: 1680 },
+                { name: "純棉重磅寬鬆短T", base: 650, offer: 480 },
+                { name: "美式復古牛仔外套", base: 1880, offer: 1450 },
+                { name: "極簡質感帆布斜背包", base: 780, offer: 580 },
+                { name: "修身顯瘦休閒西裝褲", base: 1180, offer: 890 },
+                { name: "防風防水連帽保暖外套", base: 3280, offer: 2580 },
+                { name: "復古老爹休閒鞋", base: 2680, offer: 2080 },
+                { name: "法式優雅百褶長裙", base: 980, offer: 750 },
+                { name: "保暖羊毛針織毛衣", base: 1480, offer: 1150 },
+                { name: "真皮簡約皮帶", base: 880, offer: 680 },
+                { name: "運動吸汗頭帶與護腕組", base: 350, offer: 250 },
+                { name: "純色百搭棒球帽", base: 490, offer: 380 },
+                { name: "輕便摺疊雨衣外套", base: 580, offer: 420 },
+                { name: "抗菌防臭運動短襪 5雙", base: 380, offer: 280 },
+                { name: "時尚太陽眼鏡 UV400", base: 1180, offer: 880 },
+                { name: "美式印花連帽衛衣", base: 1280, offer: 980 },
+                { name: "日系棉麻九分褲", base: 880, offer: 680 },
+                { name: "英倫風復古馬汀靴", base: 4580, offer: 3680 },
+                { name: "迷你多功能小方包", base: 850, offer: 650 },
+                { name: "保暖加絨抓絨內搭衣", base: 490, offer: 360 }
+            ].map((item, idx) => ({
+                ...item,
+                image: clothesImages[idx % clothesImages.length]
+            }));
+
+            // 5. 美妝保養 (20件)
+            const beautyImage = "https://images.ctfassets.net/ntea9x2e90ap/2tcoRX8kSlxFh0bhwY6RwS/61ef44ad4ccce6bb1e61f62609384fa2/Home-KCP-2026-Banner-SP.png?fm=webp&w=1920&q=90";
+
+            const beauty = [
+                { name: "有機草本保養精華液", base: 1680, offer: 1280 },
+                { name: "水感保濕修護面膜 (10片)", base: 490, offer: 380 },
+                { name: "輕柔絲滑霧面唇膏", base: 780, offer: 580 },
+                { name: "極致防曬隔離乳 SPF50+", base: 850, offer: 650 },
+                { name: "溫和胺基酸洗面乳", base: 420, offer: 320 },
+                { name: "玫瑰滋養護手霜禮盒", base: 620, offer: 480 },
+                { name: "深層淨化清潔卸妝油", base: 680, offer: 520 },
+                { name: "玻尿酸高效保濕化妝水", base: 880, offer: 680 },
+                { name: "煥亮眼部精華霜", base: 1480, offer: 1150 },
+                { name: "天然竹炭去角質凝膠", base: 450, offer: 350 },
+                { name: "植萃舒緩身體乳液", base: 550, offer: 420 },
+                { name: "亮澤護髮精油 100ml", base: 750, offer: 580 },
+                { name: "香氛持久滾珠香水", base: 580, offer: 450 },
+                { name: "抗皺緊緻夜間修護霜", base: 2180, offer: 1680 },
+                { name: "草本清涼控油洗髮精", base: 520, offer: 390 },
+                { name: "定妝持久清透蜜粉", base: 780, offer: 590 },
+                { name: "雙頭極細防水眼線筆", base: 360, offer: 270 },
+                { name: "水潤高光打亮盤", base: 620, offer: 480 },
+                { name: "立體塑型眉筆組", base: 350, offer: 260 },
+                { name: "SPA 級舒壓泡澡球 (6入)", base: 480, offer: 360 }
+            ].map(item => ({ ...item, image: beautyImage }));
+
+            // 6. 房地產 (12件)
+            const realEstate = [
+                { name: "Frutiger Aero 海景琉璃別墅", base: 38800000, offer: 32800000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxJfiIosVeQ-7K_FiQn4VcFPlf1AlPLnfiS1fhT_odv97N4JVFcrBdNnXP&s=10" },
+                { name: "市中心天空花園景觀豪宅", base: 26800000, offer: 22800000, image: "https://www.k-media.com.tw/wp-content/uploads/2025/10/image-211.webp" },
+                { name: "精裝修水岸生態兩房一廳", base: 12800000, offer: 10800000, image: "https://www.minature.com.tw/storage/page104/01ShueiAnChing/WaterGreen-inpage-xs.jpg" },
+                { name: "極簡玻璃溫室森林小木屋", base: 8800000, offer: 7500000, image: "https://static.hhh.com.tw/upload/_hcolumn/content_20201223174507_1.jpg" },
+                { name: "捷運站旁挑高夾層小套房", base: 6500000, offer: 5680000, image: "https://img1.591.com.tw/house/2026/10/25/179285867056044900.jpeg!1000x.water2.jpeg" },
+                { name: "私人熱帶珊瑚礁度假小島", base: 188000000, offer: 158000000, image: "https://www.clara7.com.tw/wp-content/uploads/2026/06/Hideaway_Ocean-Villa-with-Pool-2.jpg" },
+                { name: "科技園區全自動化智能辦公樓層", base: 52000000, offer: 45800000, image: "https://www.ezcontw.com/content/images/size/w960/2025/08/20250725_150818-1.jpg" },
+                { name: "黃金地段雙店面透天厝", base: 32000000, offer: 27900000, image: "https://tdrmlypjhowzivlaoaij.supabase.co/storage/v1/object/public/property-images/165/02.jpg" },
+                { name: "雲端空中悬浮觀景公寓", base: 99000000, offer: 86000000, image: "https://cimg.cnyes.cool/prod/news/4129349/l/c90a36bd3154f8a00fe4102c8bd3bd59.jpg" },
+                { name: "地下平面雙車位產權", base: 3800000, offer: 3200000, image: "https://www.gogo-engineering.com/store_image/hcland/file/D1711177774051.jpg" },
+                { name: "溫泉鄉日式庭院獨棟湯屋", base: 16800000, offer: 14200000, image: "https://qqblog.tw/wp-content/uploads/2024/04/YUFUIN001.jpg" },
+                { name: "2000s 懷舊透明壓克力膠囊旅館", base: 4200000, offer: 3500000, image: "https://pimg.1px.tw/fanfancat/1541380935-3377835750.jpg?v=1541380941" }
+            ];
+
+            // 7. 交通工具 (14件)
+            const vehicles = [
+                { name: "純電琉璃流線型超跑 Aero GT", base: 6880000, offer: 5980000, image: "https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/2022/03/31/0/16509398.jpg&x=0&y=0&sw=0&sh=0&sl=W&fw=800&exp=3600&nt=1" },
+                { name: "全地形智能自動駕駛休旅車", base: 2380000, offer: 1980000, image: "https://n.sinaimg.cn/gp/407/w690h517/20260922/7962-2557e83d9ea120d831a5bc8a16b66a64.jpg" },
+                { name: "透明水冷外殼電動重型機車", base: 328000, offer: 278000, image: "https://cdn2.ettoday.net/images/2204/d2204807.jpg" },
+                { name: "城市通勤輕量化電動滑板車", base: 18800, offer: 14800, image: "https://tshop.r10s.com/b7b/3bb/824a/bc4e/9126/dd91/5075/4b497ca88c9fb3cc00b686.png?_ex=486x486" },
+                { name: "碳纖維競速公路自行車", base: 88000, offer: 72000, image: "https://down-tw.img.susercontent.com/file/tw-11134201-820lb-muf6mzmxg5c5c6" },
+                { name: "私人海洋探索豪華雙體遊艇", base: 45800000, offer: 39800000, image: "https://infinitytour.com.tw/cruises/private-charters/media/aqua-expeditions-aqua-mare-74f83ea793-960.webp" },
+                { name: "單人座垂直起降空中飛行器", base: 12800000, offer: 10800000, image: "https://s3-ap-northeast-1.amazonaws.com/tw.com.carture/images/1200/146656613905.jpg" },
+                { name: "經典復古薄荷綠偉士牌機車", base: 148000, offer: 125000, image: "https://image.u-car.com.tw/articleimage_1186599.jpg" },
+                { name: "太陽能露營多功能露營車", base: 3680000, offer: 3180000, image: "https://s3-ap-northeast-1.amazonaws.com/tw.com.carture/images/1200/165699775227.jpg" },
+                { name: "磁浮高速單人代步平衡車", base: 26800, offer: 21800, image: "https://shop.outletexpress.com.hk/image/cache/catalog/MDY26801/MDY26801-700x700.jpg" },
+                { name: "微型雙門都會可愛電動小車", base: 568000, offer: 488000, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwdch7rzcOOGW8gDzVind-qv5rcO7HL8GV3TQRUiE1Aw&s=10" },
+                { name: "深海全景透明觀光潛水艇", base: 88000000, offer: 76000000, image: "https://luxurywatcher.com/uploads/article/2/7/27786/1576492365142.jpg" },
+                { name: "超音速商務私人噴射客機", base: 320000000, offer: 280000000, image: "https://cdn.unwire.hk/wp-content/uploads/2017/05/001-3.png" },
+                { name: "折疊式便攜鋰電輔助腳踏車", base: 24800, offer: 19800, image: "https://i2.momoshop.com.tw/1794442742/goodsimg/0015/653/080/15653080_O_m.webp" }
+            ];
+
+            const addGroup = (items, category, bgHex) => {
+                items.forEach((itemObj, idx) => {
+                    const isOffer = (idx % 3 === 0);
+                    const basePrice = itemObj.base;
+                    const price = isOffer ? itemObj.offer : basePrice;
+                    const starPool = [1.0, 2.0, 3.0, 4.0, 4.5, 5.0];
+                    const itemRating = starPool[(idx + idCounter) % starPool.length].toFixed(1);
+
+                    const imageUrl = (category === "電子產品") 
+                        ? "https://admonkey.pl/wp-content/uploads/2017/02/nokia-3310-wraCA.jpg.webp"
+                        : (itemObj.image || `https://placehold.co/400x400/${bgHex}/ffffff?text=${encodeURIComponent(itemObj.name.split(' ')[0])}`);
+
+                    list.push({
+                        id: idCounter++,
+                        name: itemObj.name,
+                        category: category,
+                        price: price,
+                        originalPrice: basePrice,
+                        isOffer: isOffer,
+                        rating: itemRating,
+                        image: imageUrl,
+                        desc: `${itemObj.name} 為購不到商城 Frutiger Aero 系列熱銷商品，提供優質的使用體驗與高質感設計。`,
+                        specs: `高品質嚴選 / 官方正品保證 / 快遞配送`
+                    });
+                });
+            };
+
+            addGroup(foods, "食品飲料", "0ea5e9");
+            addGroup(homes, "家居生活", "10b981");
+            addGroup(electronics, "電子產品", "0284c7");
+            addGroup(clothes, "服飾鞋包", "8b5cf6");
+            addGroup(beauty, "美妝保養", "ec4899");
+            addGroup(realEstate, "房地產", "0284c7");
+            addGroup(vehicles, "交通工具", "0ea5e9");
+
+            return list;
+        }
+
+        const productsDB = buildFullCatalog();
+
+        // Real-time Dynamic Orders Database
+        let ordersDB = [
+            {
+                id: "#AERO-2026-9821",
+                time: "2026-11-06 14:22:10",
+                itemsSummary: "iPhone 13 128GB 等 3 件商品",
+                totalPrice: 24670,
+                paymentMethod: "線上信用卡付款",
+                shippingMethod: "購不到門市",
+                statusStep: 3
+            },
+            {
+                id: "#AERO-2026-7740",
+                time: "2026-11-06 18:10:45",
+                itemsSummary: "經典特調氣泡水 (6入) 等 2 件商品",
+                totalPrice: 398,
+                paymentMethod: "LINE Pay / 電子支付",
+                shippingMethod: "超商取貨 (7-11 / 全家)",
+                statusStep: 2
+            },
+            {
+                id: "#AERO-2026-3109",
+                time: "2026-11-06 19:45:00",
+                itemsSummary: "Frutiger Aero 琉璃感桌燈 等 1 件商品",
+                totalPrice: 1280,
+                paymentMethod: "超商取貨付款",
+                shippingMethod: "購不到門市(隔秒到貨)",
+                statusStep: 0
+            }
+        ];
+
+        // Status Configurations
+        const ORDER_STATUS_CONFIG = [
+            { label: "訂單處理中", color: "bg-amber-500/30 text-amber-200 border-amber-400/40", icon: "fa-solid fa-spinner animate-spin" },
+            { label: "出貨準備中", color: "bg-indigo-500/30 text-indigo-200 border-indigo-400/40", icon: "fa-solid fa-boxes-packing" },
+            { label: "包裹配送中", color: "bg-sky-500/30 text-sky-200 border-sky-400/40", icon: "fa-solid fa-truck-fast animate-pulse" },
+            { label: "已送達完結", color: "bg-emerald-500/30 text-emerald-200 border-emerald-400/40", icon: "fa-solid fa-circle-check" }
+        ];
+
+        // Real-time Timer State
+        let countdownSec = 10;
+        let autoRefreshInterval = null;
+
+        // Clicker Mini-Game State ("購不到幣")
+        let gobudaoCoins = 0;
+        let isGameSoundEnabled = true;
+        let gameAudioCtx = null;
+
+        // Synthesize crisp coin & cash register sound effects using Web Audio API
+        function playMoneySound(type = 'coin') {
+            if (!isGameSoundEnabled) return;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!gameAudioCtx) {
+                    gameAudioCtx = new AudioContextClass();
+                }
+                if (gameAudioCtx.state === 'suspended') {
+                    gameAudioCtx.resume();
+                }
+
+                const now = gameAudioCtx.currentTime;
+
+                if (type === 'coin') {
+                    // Crisp two-tone metallic coin "cha-ching / ding!" sound
+                    const osc1 = gameAudioCtx.createOscillator();
+                    const gain1 = gameAudioCtx.createGain();
+                    osc1.type = 'sine';
+                    osc1.frequency.setValueAtTime(987.77, now); // B5
+                    osc1.frequency.setValueAtTime(1318.51, now + 0.065); // E6
+
+                    gain1.gain.setValueAtTime(0.001, now);
+                    gain1.gain.exponentialRampToValueAtTime(0.22, now + 0.01);
+                    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+
+                    osc1.connect(gain1);
+                    gain1.connect(gameAudioCtx.destination);
+                    osc1.start(now);
+                    osc1.stop(now + 0.34);
+
+                    // Subtle harmonic shimmer
+                    const osc2 = gameAudioCtx.createOscillator();
+                    const gain2 = gameAudioCtx.createGain();
+                    osc2.type = 'triangle';
+                    osc2.frequency.setValueAtTime(1975.53, now); // B6
+                    osc2.frequency.setValueAtTime(2637.02, now + 0.065); // E7
+
+                    gain2.gain.setValueAtTime(0.001, now);
+                    gain2.gain.exponentialRampToValueAtTime(0.08, now + 0.015);
+                    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+                    osc2.connect(gain2);
+                    gain2.connect(gameAudioCtx.destination);
+                    osc2.start(now);
+                    osc2.stop(now + 0.27);
+                } else if (type === 'upgrade') {
+                    // Ascending arpeggio chime for upgrades
+                    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
+                    notes.forEach((freq, idx) => {
+                        const osc = gameAudioCtx.createOscillator();
+                        const gain = gameAudioCtx.createGain();
+                        const startTime = now + idx * 0.055;
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, startTime);
+
+                        gain.gain.setValueAtTime(0.001, startTime);
+                        gain.gain.exponentialRampToValueAtTime(0.16, startTime + 0.01);
+                        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.26);
+
+                        osc.connect(gain);
+                        gain.connect(gameAudioCtx.destination);
+                        osc.start(startTime);
+                        osc.stop(startTime + 0.28);
+                    });
+                }
+            } catch (err) {
+                // Ignore audio errors if blocked by browser policy
+            }
+        }
+
+        function toggleGameSound() {
+            isGameSoundEnabled = !isGameSoundEnabled;
+            const iconEl = document.getElementById('game-sound-icon');
+            const textEl = document.getElementById('game-sound-text');
+            if (iconEl && textEl) {
+                if (isGameSoundEnabled) {
+                    iconEl.className = 'fa-solid fa-volume-high text-cyan-700';
+                    textEl.innerText = '音效開啟';
+                    playMoneySound('coin');
+                } else {
+                    iconEl.className = 'fa-solid fa-volume-xmark text-red-600';
+                    textEl.innerText = '音效靜音';
+                }
+            }
+        }
+
+        let gameUpgrades = [
+            {
+                id: 'finger',
+                name: '強化點擊手指',
+                icon: 'fa-solid fa-hand-pointer',
+                desc: '每次點擊鈔票基礎收益 +1',
+                level: 0,
+                baseCost: 15,
+                costMultiplier: 1.55,
+                clickBonus: 1,
+                autoBonus: 0,
+                multBonus: 0
+            },
+            {
+                id: 'printer',
+                name: 'Aero 自動點鈔機',
+                icon: 'fa-solid fa-print',
+                desc: '每秒自動印出 +2 購不到幣 (背景持續運作)',
+                level: 0,
+                baseCost: 40,
+                costMultiplier: 1.65,
+                clickBonus: 0,
+                autoBonus: 2,
+                multBonus: 0
+            },
+            {
+                id: 'crystal',
+                name: '琉璃水滴倍增器',
+                icon: 'fa-solid fa-gem',
+                desc: '點擊與自動收益倍率 +50%',
+                level: 0,
+                baseCost: 150,
+                costMultiplier: 2.1,
+                clickBonus: 0,
+                autoBonus: 0,
+                multBonus: 0.5
+            },
+            {
+                id: 'quantum',
+                name: '超頻金融印鈔廠',
+                icon: 'fa-solid fa-industry',
+                desc: '每次點擊 +15 且每秒自動 +25 購不到幣',
+                level: 0,
+                baseCost: 600,
+                costMultiplier: 1.85,
+                clickBonus: 15,
+                autoBonus: 25,
+                multBonus: 0
+            }
+        ];
+
+        // State Management
+        let cartItems = [];
+        let activeView = 'home';
+        let currentCategory = '全部';
+        let searchKeyword = '';
+
+        // Advanced Filter & Sort States
+        let minPriceFilter = '';
+        let maxPriceFilter = '';
+        let priceSortOrder = 'default'; // 'default' | 'asc' | 'desc'
+        let onlyPopularFilter = false;
+        let minRatingFilter = 0; // 0 | 4.0 | 4.5 | 4.8
+
+        let currentUser = {
+            name: "Aero 探索者",
+            email: "user@aero.net",
+            avatar: presetAvatars[0],
+            isLogged: true
+        };
+
+        // Initialize App
+        window.onload = function() {
+            renderHeaderUser();
+            switchView('home');
+            updateCartBadge();
+            syncCoinUI();
+            startOrdersTimer();
+            startAutoCoinLoop();
+        };
+
+        // Mini-Game Calculations & UI Sync
+        function getClickPower() {
+            let base = 1;
+            let mult = 1;
+            gameUpgrades.forEach(u => {
+                base += u.clickBonus * u.level;
+                mult += u.multBonus * u.level;
+            });
+            return Math.max(1, Math.floor(base * mult));
+        }
+
+        function getAutoRate() {
+            let base = 0;
+            let mult = 1;
+            gameUpgrades.forEach(u => {
+                base += u.autoBonus * u.level;
+                mult += u.multBonus * u.level;
+            });
+            return Math.floor(base * mult);
+        }
+
+        function getUpgradeCost(u) {
+            return Math.floor(u.baseCost * Math.pow(u.costMultiplier, u.level));
+        }
+
+        function syncCoinUI() {
+            const formatted = Math.floor(gobudaoCoins).toLocaleString();
+            const headerEl = document.getElementById('header-coin-balance');
+            const gameEl = document.getElementById('game-coin-balance');
+            const pinballEl = document.getElementById('pinball-coin-balance');
+            const cartEl = document.getElementById('cart-coin-balance');
+            const clickLabel = document.getElementById('game-per-click-label');
+            const statClick = document.getElementById('stat-click-power');
+            const statAuto = document.getElementById('stat-auto-rate');
+
+            if (headerEl) headerEl.innerText = formatted;
+            if (gameEl) gameEl.innerText = formatted;
+            if (pinballEl) pinballEl.innerText = formatted;
+            if (cartEl) cartEl.innerText = `${formatted} 枚`;
+            if (clickLabel) clickLabel.innerText = getClickPower().toLocaleString();
+            if (statClick) statClick.innerText = getClickPower().toLocaleString();
+            if (statAuto) statAuto.innerText = getAutoRate().toLocaleString();
+
+            const gameModal = document.getElementById('game-modal');
+            if (gameModal && !gameModal.classList.contains('hidden')) {
+                renderGameUpgrades();
+            }
+
+            updateCartPaymentInfo();
+        }
+
+        function openGameModal() {
+            renderGameUpgrades();
+            syncCoinUI();
+            const modal = document.getElementById('game-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeGameModal() {
+            const modal = document.getElementById('game-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function clickBanknote(event) {
+            const earned = getClickPower();
+            gobudaoCoins += earned;
+            playMoneySound('coin');
+            syncCoinUI();
+
+            const stage = document.getElementById('banknote-stage');
+            if (stage && event) {
+                const rect = stage.getBoundingClientRect();
+                const x = (event.clientX ? event.clientX - rect.left : rect.width / 2);
+                const y = (event.clientY ? event.clientY - rect.top : rect.height / 2);
+
+                const floatEl = document.createElement('div');
+                floatEl.className = 'floating-coin-text text-lg sm:text-xl';
+                floatEl.style.left = `${x}px`;
+                floatEl.style.top = `${y}px`;
+                floatEl.innerText = `+${earned.toLocaleString()}`;
+                stage.appendChild(floatEl);
+
+                setTimeout(() => {
+                    floatEl.remove();
+                }, 850);
+            }
+        }
+
+        function buyGameUpgrade(upgradeId) {
+            const upg = gameUpgrades.find(u => u.id === upgradeId);
+            if (!upg) return;
+
+            const cost = getUpgradeCost(upg);
+            if (gobudaoCoins < cost) {
+                showNotification(`購不到幣不足，需要 ${cost.toLocaleString()} 枚`);
+                return;
+            }
+
+            gobudaoCoins -= cost;
+            upg.level += 1;
+            playMoneySound('upgrade');
+            syncCoinUI();
+            showNotification(`✨ 升級成功！「${upg.name}」已升至 Lv.${upg.level}`);
+        }
+
+        function renderGameUpgrades() {
+            const listEl = document.getElementById('game-upgrades-list');
+            if (!listEl) return;
+
+            listEl.innerHTML = gameUpgrades.map(u => {
+                const cost = getUpgradeCost(u);
+                const canAfford = gobudaoCoins >= cost;
+                return `
+                    <div class="bg-white/10 border ${canAfford ? 'border-amber-400/70 shadow-md shadow-amber-500/10' : 'border-white/15'} rounded-xl p-3 flex items-center justify-between gap-3 transition">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-lg ${canAfford ? 'bg-amber-500/30 text-amber-300 border-amber-400/60' : 'bg-white/10 text-cyan-300 border-white/20'} border flex items-center justify-center shrink-0">
+                                <i class="${u.icon}"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <h5 class="font-bold text-xs sm:text-sm text-white truncate">${u.name}</h5>
+                                    <span class="px-1.5 py-0.2 rounded bg-cyan-500/30 text-cyan-200 text-[10px] font-mono font-bold shrink-0">Lv.${u.level}</span>
+                                </div>
+                                <p class="text-[11px] text-slate-300 truncate">${u.desc}</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="buyGameUpgrade('${u.id}')" class="${canAfford ? 'glossy-primary cursor-pointer' : 'bg-white/10 text-slate-400 border border-white/15 cursor-not-allowed'} px-3 py-2 rounded-lg text-xs font-extrabold shrink-0 transition">
+                            ${cost.toLocaleString()} 枚
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startAutoCoinLoop() {
+            setInterval(() => {
+                const rate = getAutoRate();
+                if (rate > 0) {
+                    gobudaoCoins += rate;
+                    syncCoinUI();
+                }
+            }, 1000);
+        }
+
+        // ==========================================
+        // Frutiger Aero Pinball / Pachinko Mini-Game
+        // ==========================================
+        let pinballBet = 10;
+        let dropperX = 180; // Center of 360 width
+        let dropperDir = 2.2;
+        let pinballAnimFrame = null;
+        let pinballBalls = [];
+        let pinballPins = [];
+        let pinballBumpers = [];
+        let pinballParticles = [];
+
+        const PINBALL_SLOTS = [
+            { mult: 2, label: '2x', color: '#10b981' },
+            { mult: 0.5, label: '0.5x', color: '#0284c7' },
+            { mult: 10, label: '10x', color: '#f59e0b' },
+            { mult: 0.5, label: '0.5x', color: '#0284c7' },
+            { mult: 2, label: '2x', color: '#10b981' }
+        ];
+
+        function initPinballBoard() {
+            pinballPins = [];
+            const playWidth = 360;
+            const rows = 6;
+            const startY = 135;
+            const rowGap = 42;
+
+            for (let r = 0; r < rows; r++) {
+                const cols = (r % 2 === 0) ? 6 : 5;
+                const spacing = playWidth / (cols + 1);
+                for (let c = 1; c <= cols; c++) {
+                    pinballPins.push({
+                        x: spacing * c,
+                        y: startY + r * rowGap,
+                        r: 5,
+                        glow: 0
+                    });
+                }
+            }
+
+            // 3 Glowing Aero Water-Drop Bumpers near upper center
+            pinballBumpers = [
+                { x: 120, y: 105, r: 16, pulse: 0 },
+                { x: 240, y: 105, r: 16, pulse: 0 },
+                { x: 180, y: 165, r: 18, pulse: 0 }
+            ];
+        }
+
+        function openPinballModal() {
+            if (pinballPins.length === 0) {
+                initPinballBoard();
+            }
+            syncCoinUI();
+            const modal = document.getElementById('pinball-modal');
+            if (modal) modal.classList.remove('hidden');
+            if (!pinballAnimFrame) {
+                pinballLoop();
+            }
+        }
+
+        function closePinballModal() {
+            const modal = document.getElementById('pinball-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function setPinballBet(amount) {
+            pinballBet = amount;
+            document.querySelectorAll('.pinball-bet-btn').forEach(btn => {
+                const val = Number(btn.getAttribute('data-bet'));
+                if (val === amount) {
+                    btn.className = 'pinball-bet-btn py-1.5 rounded-lg text-xs font-extrabold bg-cyan-500 text-white border border-cyan-200 shadow';
+                } else {
+                    btn.className = 'pinball-bet-btn py-1.5 rounded-lg text-xs font-extrabold bg-white/15 text-slate-200 border border-white/20 hover:bg-white/25';
+                }
+            });
+        }
+
+        function claimPinballReliefCoins() {
+            if (gobudaoCoins >= 50) {
+                showNotification("💰 您的購不到幣仍有 50 枚以上，無需領取體驗金喔！");
+                return;
+            }
+            gobudaoCoins += 50;
+            playMoneySound('upgrade');
+            syncCoinUI();
+            showNotification("🎁 已領取 50 枚購不到幣體驗金！");
+        }
+
+        function dropPinball() {
+            if (gobudaoCoins < pinballBet) {
+                showNotification(`🪙 購不到幣不足 ${pinballBet} 枚！請調低投幣額或領取體驗金`);
+                return;
+            }
+
+            gobudaoCoins -= pinballBet;
+            syncCoinUI();
+            playMoneySound('coin');
+
+            // Drop ball vertically from the current horizontal dropper position on the top arc
+            pinballBalls.push({
+                x: dropperX,
+                y: 55,
+                vx: 0,
+                vy: 2.0,
+                r: 8,
+                bet: pinballBet
+            });
+        }
+
+        // Helper function for pinball collision spark particles
+        function spawnPinballSparks(x, y, color) {
+            for (let i = 0; i < 6; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 1 + Math.random() * 3;
+                pinballParticles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color: color,
+                    life: 1.0
+                });
+            }
+        }
+
+        function pinballLoop() {
+            const modal = document.getElementById('pinball-modal');
+            if (!modal || modal.classList.contains('hidden')) {
+                pinballAnimFrame = null;
+                return;
+            }
+
+            // Oscillate dropper left and right along the top arch (width 60 to 300)
+            dropperX += dropperDir;
+            if (dropperX >= 300) {
+                dropperX = 300;
+                dropperDir = -2.2;
+            } else if (dropperX <= 60) {
+                dropperX = 60;
+                dropperDir = 2.2;
+            }
+
+            // Update UI position indicator bar
+            const bar = document.getElementById('pinball-power-bar');
+            if (bar) {
+                const pct = ((dropperX - 60) / 240) * 85;
+                bar.style.left = `${pct}%`;
+            }
+
+            updatePinballPhysics();
+            drawPinballCanvas();
+
+            pinballAnimFrame = requestAnimationFrame(pinballLoop);
+        }
+
+        function updatePinballPhysics() {
+            const gravity = 0.24;
+            const playWidth = 360;
+            const boardHeight = 440;
+            const slotTop = 390;
+
+            for (let i = pinballBalls.length - 1; i >= 0; i--) {
+                const b = pinballBalls[i];
+                b.vy += gravity;
+                b.x += b.vx;
+                b.y += b.vy;
+
+                // Left & Right boundary walls with arc shape
+                if (b.x < b.r + 12) {
+                    b.x = b.r + 12;
+                    b.vx = Math.abs(b.vx) * 0.75;
+                }
+                if (b.x > playWidth - b.r - 12) {
+                    b.x = playWidth - b.r - 12;
+                    b.vx = -Math.abs(b.vx) * 0.75;
+                }
+
+                // Collide with Aero Bumpers
+                pinballBumpers.forEach(bmp => {
+                    const dx = b.x - bmp.x;
+                    const dy = b.y - bmp.y;
+                    const dist = Math.hypot(dx, dy);
+                    const minDist = b.r + bmp.r;
+                    if (dist < minDist && dist > 0) {
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+                        b.x = bmp.x + nx * (minDist + 1);
+                        b.y = bmp.y + ny * (minDist + 1);
+                        b.vx = nx * 5.2 + (Math.random() - 0.5) * 1.2;
+                        b.vy = ny * 5.2;
+                        bmp.pulse = 1;
+                        gobudaoCoins += 2;
+                        syncCoinUI();
+                        playMoneySound('coin');
+                        spawnPinballSparks(bmp.x, bmp.y, '#67e8f9');
+                    }
+                });
+
+                // Collide with Pins
+                pinballPins.forEach(pin => {
+                    const dx = b.x - pin.x;
+                    const dy = b.y - pin.y;
+                    const dist = Math.hypot(dx, dy);
+                    const minDist = b.r + pin.r;
+                    if (dist < minDist && dist > 0) {
+                        const nx = dx / dist;
+                        const ny = dy / dist;
+                        b.x = pin.x + nx * (minDist + 0.5);
+                        b.y = pin.y + ny * (minDist + 0.5);
+                        const speed = Math.hypot(b.vx, b.vy) * 0.72;
+                        b.vx = nx * Math.max(2.2, speed) + (Math.random() - 0.5) * 1.4;
+                        b.vy = ny * Math.max(2.2, speed);
+                        pin.glow = 1;
+                        spawnPinballSparks(pin.x, pin.y, '#fde047');
+                    }
+                });
+
+                // Bottom Multiplier Slots Check
+                if (b.y >= slotTop) {
+                    const slotWidth = playWidth / PINBALL_SLOTS.length;
+                    const slotIdx = Math.min(PINBALL_SLOTS.length - 1, Math.max(0, Math.floor(b.x / slotWidth)));
+                    const slot = PINBALL_SLOTS[slotIdx];
+                    const reward = Math.floor(b.bet * slot.mult);
+
+                    gobudaoCoins += reward;
+                    syncCoinUI();
+                    playMoneySound(slot.mult >= 2 ? 'upgrade' : 'coin');
+                    spawnPinballSparks(b.x, slotTop, slot.color);
+
+                    const banner = document.getElementById('pinball-last-win');
+                    if (banner) {
+                        banner.innerText = `🎉 落入 [${slot.label}] 軌道！獲得 +${reward.toLocaleString()} 購不到幣`;
+                    }
+
+                    pinballBalls.splice(i, 1);
+                } else if (b.y > boardHeight + 20) {
+                    pinballBalls.splice(i, 1);
+                }
+            }
+
+            // Decay pin & bumper glow + particles
+            pinballPins.forEach(p => { if (p.glow > 0) p.glow = Math.max(0, p.glow - 0.05); });
+            pinballBumpers.forEach(bmp => { if (bmp.pulse > 0) bmp.pulse = Math.max(0, bmp.pulse - 0.06); });
+            for (let i = pinballParticles.length - 1; i >= 0; i--) {
+                const pt = pinballParticles[i];
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.life -= 0.04;
+                if (pt.life <= 0) pinballParticles.splice(i, 1);
+            }
+        }
+
+        function drawPinballCanvas() {
+            const canvas = document.getElementById('pinball-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const slotTop = 390;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Standard rectangular inner boundary frame (no top arch)
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(10, 10, w - 20, h - 20);
+
+            // Bottom Multiplier Slots
+            const slotWidth = w / PINBALL_SLOTS.length;
+            PINBALL_SLOTS.forEach((slot, idx) => {
+                const sx = idx * slotWidth;
+                ctx.fillStyle = slot.color + '44';
+                ctx.fillRect(sx + 2, slotTop, slotWidth - 4, h - slotTop - 4);
+                ctx.strokeStyle = slot.color;
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(sx + 2, slotTop, slotWidth - 4, h - slotTop - 4);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(slot.label, sx + slotWidth / 2, slotTop + 28);
+            });
+
+            // Draw Glowing Water-Drop Bumpers
+            pinballBumpers.forEach(bmp => {
+                const radius = bmp.r + bmp.pulse * 5;
+                const grad = ctx.createRadialGradient(bmp.x - 4, bmp.y - 4, 2, bmp.x, bmp.y, radius);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.5, '#38bdf8');
+                grad.addColorStop(1, '#0284c7');
+
+                ctx.beginPath();
+                ctx.arc(bmp.x, bmp.y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#bae6fd';
+                ctx.stroke();
+
+                ctx.fillStyle = '#082f49';
+                ctx.font = 'bold 10px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('+2', bmp.x, bmp.y + 3.5);
+            });
+
+            // Draw Pins
+            pinballPins.forEach(pin => {
+                ctx.beginPath();
+                ctx.arc(pin.x, pin.y, pin.r + pin.glow * 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = pin.glow > 0 ? '#fde047' : 'rgba(255, 255, 255, 0.85)';
+                ctx.fill();
+            });
+
+            // Draw Top Horizontal Oscillating Dropper
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(dropperX, 35, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            // Draw Glossy Aero Marbles (Balls)
+            pinballBalls.forEach(b => {
+                const grad = ctx.createRadialGradient(b.x - 2.5, b.y - 2.5, 1, b.x, b.y, b.r);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.45, '#fde047');
+                grad.addColorStop(1, '#d97706');
+
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.lineWidth = 1.2;
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+            });
+
+            // Draw Particles
+            pinballParticles.forEach(pt => {
+                ctx.globalAlpha = Math.max(0, pt.life);
+                ctx.fillStyle = pt.color;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, 3, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            });
+        }
+
+        // Orders Real-time Auto-refresh Timer Loop (10s)
+        function startOrdersTimer() {
+            if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+            
+            autoRefreshInterval = setInterval(() => {
+                countdownSec--;
+                const timerText = document.getElementById('timer-countdown-text');
+                if (timerText) {
+                    timerText.innerText = countdownSec;
+                }
+
+                if (countdownSec <= 0) {
+                    countdownSec = 10;
+                    advanceOrdersStatus();
+                    if (activeView === 'orders') {
+                        renderOrdersListOnly();
+                    }
+                }
+            }, 1000);
+        }
+
+        function advanceOrdersStatus() {
+            let updatedCount = 0;
+            ordersDB.forEach(order => {
+                if (order.statusStep < 3) {
+                    order.statusStep += 1;
+                    updatedCount++;
+                }
+            });
+            return updatedCount;
+        }
+
+        function manualRefreshOrders() {
+            const spinIcon = document.getElementById('manual-refresh-icon');
+            if (spinIcon) spinIcon.classList.add('fa-spin');
+
+            const updatedCount = advanceOrdersStatus();
+            countdownSec = 10;
+            
+            const timerText = document.getElementById('timer-countdown-text');
+            if (timerText) timerText.innerText = countdownSec;
+
+            if (activeView === 'orders') {
+                renderOrdersListOnly();
+            }
+
+            if (updatedCount > 0) {
+                showNotification(`🔄 手動刷新完成！有 ${updatedCount} 筆訂單物流狀態更新`);
+            } else {
+                showNotification(`🔄 訂單狀態已為最新狀態！`);
+            }
+
+            setTimeout(() => {
+                if (spinIcon) spinIcon.classList.remove('fa-spin');
+            }, 700);
+        }
+
+        function scrollToTopOrHome() {
+            switchView('home');
+            const container = document.getElementById('main-scroll-container');
+            if (container) {
+                container.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Navigation & Views Handler
+        function switchView(viewName) {
+            activeView = viewName;
+            
+            const views = ['home', 'all', 'offers', 'member', 'orders'];
+            views.forEach(v => {
+                const navBtn = document.getElementById(`nav-btn-${v}`);
+                if (navBtn) {
+                    if (v === viewName) {
+                        navBtn.className = "px-3.5 py-1.5 rounded-lg bg-cyan-500/50 text-white shadow-inner border border-cyan-300/70 transition text-drop-shadow font-bold";
+                    } else {
+                        navBtn.className = "px-3.5 py-1.5 rounded-lg hover:bg-white/20 text-white transition text-drop-shadow";
+                    }
+                }
+            });
+
+            const container = document.getElementById('view-container');
+            if (!container) return;
+
+            if (viewName === 'home') {
+                container.innerHTML = renderHomeHtml();
+            } else if (viewName === 'all') {
+                container.innerHTML = renderCatalogHtml(false);
+            } else if (viewName === 'offers') {
+                container.innerHTML = renderCatalogHtml(true);
+            } else if (viewName === 'member') {
+                container.innerHTML = renderMemberHtml();
+            } else if (viewName === 'orders') {
+                container.innerHTML = renderOrdersHtml();
+            }
+        }
+
+        // Home View Builder
+        function renderHomeHtml() {
+            const featuredList = productsDB.filter(p => parseFloat(p.rating) >= 4.0).slice(0, 8);
+            const categories = ['全部', '電子產品', '服飾鞋包', '家居生活', '美妝保養', '食品飲料', '房地產', '交通工具'];
+            return `
+                <div class="space-y-8">
+                    <!-- Hero Banner -->
+                    <div class="relative rounded-2xl overflow-hidden glass-card p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="space-y-4 max-w-xl z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/40 text-white border border-cyan-300/70 inline-block text-drop-shadow">2000s Aero Aesthetic</span>
+                            <h2 class="text-3xl sm:text-5xl font-black text-white leading-tight text-drop-shadow">
+                                年中慶狂歡！<br>
+                                <span class="banner-glow-text">全館 5 折起 限時搶購</span>
+                            </h2>
+                            <p class="text-sm text-white font-semibold leading-relaxed text-drop-shadow">
+                                體驗最極致的 Frutiger Aero 壓克力光澤美學與簡約購物體驗。全站收錄 ${productsDB.length} 款精選優質商品！
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-3">
+                                <button onclick="switchView('all')" class="glossy-primary px-6 py-2.5 rounded-xl text-sm font-extrabold shadow-lg">立即購物去 <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                                <button onclick="switchView('offers')" class="glossy-dark-btn px-5 py-2.5 rounded-xl text-sm font-extrabold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-tag text-amber-400"></i>
+                                    <span>查看優惠商品</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="relative w-full md:w-80 h-48 sm:h-64 rounded-xl overflow-hidden shadow-2xl border border-white/70">
+                            <img src="https://frutigeraeroarchive.org/images/introduction/asadal.jpg" alt="Frutiger Aero Sale" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-sky-950/60 to-transparent"></div>
+                        </div>
+                    </div>
+
+                    <!-- Category Pills Quick Select -->
+                    <div class="space-y-3">
+                        <h3 class="text-xl font-extrabold text-white flex items-center gap-2 text-drop-shadow">
+                            <i class="fa-solid fa-layer-group text-cyan-300"></i> 商品分類總覽
+                        </h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3">
+                            ${categories.map(cat => `
+                                <button onclick="selectCategoryFilter('${cat}')" class="glass-card py-3 px-3 rounded-xl font-bold text-xs sm:text-sm text-center text-white hover:border-cyan-300 transition flex flex-col items-center gap-1 text-drop-shadow">
+                                    <i class="${getCategoryIcon(cat)} text-xl text-cyan-300 mb-1"></i>
+                                    <span>${cat}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Hot Featured Products -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-extrabold text-white flex items-center gap-2 text-drop-shadow">
+                                <i class="fa-solid fa-fire text-amber-400"></i> 熱門推薦商品 (4.0★ 以上精選)
+                            </h3>
+                            <button onclick="switchView('all')" class="text-xs font-bold text-cyan-200 hover:text-white underline text-drop-shadow">檢視全部 ${productsDB.length} 件商品 →</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                            ${featuredList.map(p => renderProductCard(p)).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCategoryIcon(cat) {
+            switch(cat) {
+                case '電子產品': return 'fa-solid fa-laptop';
+                case '服飾鞋包': return 'fa-solid fa-shirt';
+                case '家居生活': return 'fa-solid fa-house-chimney';
+                case '美妝保養': return 'fa-solid fa-wand-magic-sparkles';
+                case '食品飲料': return 'fa-solid fa-bowl-food';
+                case '房地產': return 'fa-solid fa-building';
+                case '交通工具': return 'fa-solid fa-car-side';
+                default: return 'fa-solid fa-border-all';
+            }
+        }
+
+        // Advanced Filter & Sort Handlers
+        function applyPriceRangeFilter() {
+            const minEl = document.getElementById('filter-min-price');
+            const maxEl = document.getElementById('filter-max-price');
+            minPriceFilter = minEl ? minEl.value : '';
+            maxPriceFilter = maxEl ? maxEl.value : '';
+            switchView(activeView);
+        }
+
+        function togglePriceSort() {
+            if (priceSortOrder === 'default') {
+                priceSortOrder = 'asc';
+            } else if (priceSortOrder === 'asc') {
+                priceSortOrder = 'desc';
+            } else {
+                priceSortOrder = 'default';
+            }
+            switchView(activeView);
+        }
+
+        function togglePopularFilter() {
+            onlyPopularFilter = !onlyPopularFilter;
+            switchView(activeView);
+        }
+
+        function setMinRatingFilter(rating) {
+            minRatingFilter = rating;
+            switchView(activeView);
+        }
+
+        function resetAllFilters() {
+            currentCategory = '全部';
+            searchKeyword = '';
+            minPriceFilter = '';
+            maxPriceFilter = '';
+            priceSortOrder = 'default';
+            onlyPopularFilter = false;
+            minRatingFilter = 0;
+            const searchInput = document.getElementById('global-search-input');
+            if (searchInput) searchInput.value = '';
+            switchView(activeView);
+        }
+
+        // Catalog View Builder
+        function renderCatalogHtml(onlyOffers = false) {
+            let filtered = [...productsDB];
+            if (onlyOffers) {
+                filtered = filtered.filter(p => p.isOffer);
+            }
+            if (currentCategory !== '全部') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+            if (searchKeyword.trim() !== '') {
+                const kw = searchKeyword.toLowerCase();
+                filtered = filtered.filter(p => p.name.toLowerCase().includes(kw) || p.category.toLowerCase().includes(kw));
+            }
+            if (minPriceFilter !== '' && !isNaN(Number(minPriceFilter))) {
+                filtered = filtered.filter(p => p.price >= Number(minPriceFilter));
+            }
+            if (maxPriceFilter !== '' && !isNaN(Number(maxPriceFilter))) {
+                filtered = filtered.filter(p => p.price <= Number(maxPriceFilter));
+            }
+            if (onlyPopularFilter) {
+                filtered = filtered.filter(p => parseFloat(p.rating) >= 4.0);
+            }
+            if (minRatingFilter > 0) {
+                filtered = filtered.filter(p => parseFloat(p.rating) >= minRatingFilter);
+            }
+
+            if (priceSortOrder === 'asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (priceSortOrder === 'desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            const categories = ['全部', '電子產品', '服飾鞋包', '家居生活', '美妝保養', '食品飲料', '房地產', '交通工具'];
+            const sortLabel = priceSortOrder === 'asc' ? '價格：由低到高 ↑' : (priceSortOrder === 'desc' ? '價格：由高到低 ↓' : '價格排序：預設');
+
+            return `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-4">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-white text-drop-shadow">${onlyOffers ? '🔥 限時最新優惠 (Special Offers)' : '📦 全部商品目錄 (Product Catalog)'}</h2>
+                            <p class="text-xs text-cyan-200 font-bold text-drop-shadow">共找到 ${filtered.length} 項符合條件的商品</p>
+                        </div>
+
+                        <!-- Category Filter Bar -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${categories.map(cat => `
+                                <button onclick="selectCategoryFilter('${cat}')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${currentCategory === cat ? 'bg-cyan-500 text-white shadow border border-cyan-200' : 'bg-white/15 text-white hover:bg-white/25 border border-white/20'} transition">
+                                    ${cat}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Advanced Filter & Sort Toolbar -->
+                    <div class="glass-card rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <!-- Price Range Input -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-cyan-200"><i class="fa-solid fa-filter mr-1"></i>價格區間：</span>
+                            <input type="number" id="filter-min-price" value="${minPriceFilter}" placeholder="最低元" min="0" class="w-24 bg-black/40 border border-white/30 rounded-lg px-2.5 py-1.5 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400">
+                            <span class="text-slate-300 font-bold">～</span>
+                            <input type="number" id="filter-max-price" value="${maxPriceFilter}" placeholder="最高元以內" min="0" class="w-28 bg-black/40 border border-white/30 rounded-lg px-2.5 py-1.5 text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400">
+                            <button onclick="applyPriceRangeFilter()" class="glossy-primary px-3 py-1.5 rounded-lg font-bold">篩選</button>
+                        </div>
+
+                        <!-- Sort & Popular Buttons -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="togglePriceSort()" class="px-3 py-1.5 rounded-lg font-bold border transition ${priceSortOrder !== 'default' ? 'bg-sky-500/60 text-white border-sky-300 shadow' : 'bg-white/15 text-white border-white/25 hover:bg-white/25'}">
+                                <i class="fa-solid fa-arrow-up-wide-short mr-1"></i>${sortLabel}
+                            </button>
+
+                            <button onclick="togglePopularFilter()" class="px-3 py-1.5 rounded-lg font-bold border transition ${onlyPopularFilter ? 'bg-amber-500/70 text-white border-amber-300 shadow' : 'bg-white/15 text-white border-white/25 hover:bg-white/25'}">
+                                <i class="fa-solid fa-fire text-amber-300 mr-1"></i>熱門商品 (4.0★↑)
+                            </button>
+                        </div>
+
+                        <!-- Star Rating Filter Buttons -->
+                        <div class="flex flex-wrap items-center gap-1.5 w-full pt-2 border-t border-white/15">
+                            <span class="font-bold text-amber-300 mr-1"><i class="fa-solid fa-star mr-1"></i>星等篩選：</span>
+                            ${[0, 1.0, 2.0, 3.0, 4.0, 5.0].map(star => `
+                                <button onclick="setMinRatingFilter(${star})" class="px-2.5 py-1 rounded-md font-bold border transition ${minRatingFilter === star ? 'bg-amber-500 text-slate-950 border-amber-200 shadow' : 'bg-white/10 text-slate-200 border-white/20 hover:bg-white/25'}">
+                                    ${star === 0 ? '全部星等' : (star === 5.0 ? '5.0 ★' : `${star.toFixed(1)} ★ 以上`)}
+                                </button>
+                            `).join('')}
+                            <button onclick="resetAllFilters()" class="ml-auto px-2.5 py-1 rounded-md text-cyan-200 hover:text-white underline font-bold">清除全部條件</button>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid -->
+                    ${filtered.length > 0 ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                            ${filtered.map(p => renderProductCard(p)).join('')}
+                        </div>
+                    ` : `
+                        <div class="text-center py-16 space-y-3 glass-card rounded-2xl">
+                            <i class="fa-solid fa-box-open text-4xl text-cyan-300"></i>
+                            <p class="text-base text-white font-bold">未找到符合篩選條件的相關商品</p>
+                            <button onclick="resetAllFilters()" class="glossy-btn px-4 py-1.5 rounded-lg text-xs font-extrabold text-slate-900">重置所有篩選條件</button>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        // Product Card HTML Snippet
+        function renderProductCard(p) {
+            return `
+                <div class="glass-card rounded-xl overflow-hidden flex flex-col justify-between group p-3 space-y-3">
+                    <div class="relative overflow-hidden rounded-lg aspect-square cursor-pointer bg-slate-900/50" onclick="openProductModal(${p.id})">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/400x400/0284c7/ffffff?text=Aero+Item'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        ${p.isOffer ? `<span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow border border-white/40">特價</span>` : ''}
+                        <span class="absolute top-2 right-2 bg-black/65 text-cyan-200 text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-sm border border-white/20">${p.category}</span>
+                    </div>
+
+                    <div class="space-y-1">
+                        <h4 class="font-extrabold text-sm text-white hover:text-cyan-300 cursor-pointer line-clamp-1 text-drop-shadow" onclick="openProductModal(${p.id})">${p.name}</h4>
+                        <div class="flex items-center space-x-1 text-xs text-amber-300 font-bold">
+                            <i class="fa-solid fa-star"></i>
+                            <span>${p.rating}</span>
+                        </div>
+                        <div class="flex items-baseline space-x-2 pt-1">
+                            <span class="text-lg font-black text-amber-300 text-drop-shadow">NT$${p.price.toLocaleString()}</span>
+                            ${p.isOffer ? `<span class="text-xs text-slate-300 line-through">NT$${p.originalPrice.toLocaleString()}</span>` : ''}
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart(${p.id})" class="glossy-primary w-full py-2 rounded-lg text-xs font-extrabold flex items-center justify-center space-x-1">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>加入購物車</span>
+                    </button>
+                </div>
+            `;
+        }
+
+        // Member Profile View Builder
+        function renderMemberHtml() {
+            return `
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="border-b border-white/20 pb-4 text-center sm:text-left">
+                        <h2 class="text-2xl font-extrabold text-white flex items-center justify-center sm:justify-start gap-2 text-drop-shadow">
+                            <i class="fa-solid fa-user-gear text-cyan-300"></i> 會員專區 & 個人資料修改
+                        </h2>
+                        <p class="text-xs text-cyan-200 font-bold">可在這裡自訂您的使用者暱稱與頭像，更改將即時同步至頂部導覽列。</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 space-y-6">
+                        <div class="flex flex-col sm:flex-row items-center gap-4 bg-white/10 p-4 rounded-xl border border-white/25">
+                            <img id="profile-avatar-preview" src="${currentUser.avatar}" onerror="this.src='https://placehold.co/100x100/0ea5e9/ffffff?text=Aero'" class="w-20 h-20 rounded-full border-2 border-cyan-300 shadow-md object-cover">
+                            <div class="text-center sm:text-left space-y-1">
+                                <h3 id="profile-name-preview" class="text-xl font-extrabold text-white">${currentUser.name}</h3>
+                                <p class="text-xs text-cyan-200">${currentUser.email}</p>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/35 text-emerald-200 text-[10px] font-bold border border-emerald-400/50">VIP 尊榮會員</span>
+                            </div>
+                        </div>
+
+                        <form onsubmit="saveUserProfile(event)" class="space-y-5">
+                            <div>
+                                <label class="block text-xs font-bold text-cyan-200 mb-2">修改顯示名稱 / 暱稱</label>
+                                <input type="text" id="input-user-name" value="${currentUser.name}" required class="w-full bg-black/40 border border-white/30 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-cyan-200 mb-2">選擇預設 Frutiger Aero 風格頭像</label>
+                                <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 mb-3">
+                                    ${presetAvatars.map(url => `
+                                        <div onclick="selectPresetAvatar('${url}')" class="w-14 h-14 rounded-full overflow-hidden cursor-pointer border-2 hover:border-cyan-400 hover:scale-110 transition ${currentUser.avatar === url ? 'border-cyan-400 ring-2 ring-cyan-300' : 'border-white/30'}">
+                                            <img src="${url}" onerror="this.src='https://placehold.co/100x100/0ea5e9/ffffff?text=Aero'" class="w-full h-full object-cover">
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-cyan-200 mb-2">或輸入自訂頭像圖片網址 (URL)</label>
+                                <input type="url" id="input-user-avatar-url" placeholder="https://example.com/avatar.jpg" value="${currentUser.avatar}" class="w-full bg-black/40 border border-white/30 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+                            </div>
+
+                            <div class="pt-2 flex gap-3">
+                                <button type="submit" class="glossy-primary flex-1 py-3 rounded-xl font-extrabold text-sm shadow-lg">
+                                    <i class="fa-solid fa-floppy-disk mr-1"></i> 儲存修改內容
+                                </button>
+                                <button type="button" onclick="logoutUser()" class="glossy-dark-btn px-5 py-3 rounded-xl font-bold text-xs text-red-300 border-red-400/50">
+                                    登出帳號
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Order History View Builder
+        function renderOrdersHtml() {
+            return `
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <div class="border-b border-white/20 pb-4 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-white flex items-center gap-2 text-drop-shadow">
+                                <i class="fa-solid fa-receipt text-cyan-300"></i> 歷史訂單紀錄 (Order History)
+                            </h2>
+                            <p class="text-xs text-cyan-200 mt-1 font-bold">即時查詢您的交易明細與最新物流進度</p>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <span class="px-3 py-1.5 rounded-full bg-cyan-500/25 text-cyan-100 text-xs font-bold border border-cyan-400/50 flex items-center shadow">
+                                <i class="fa-solid fa-bolt text-amber-300 mr-1.5 animate-pulse"></i>
+                                <span>每 10 秒自動更新 (倒數 <span id="timer-countdown-text">${countdownSec}</span>s)</span>
+                            </span>
+                            <button onclick="manualRefreshOrders()" class="glossy-btn px-4 py-1.5 rounded-full text-xs font-extrabold text-slate-900 flex items-center space-x-2 transition">
+                                <i id="manual-refresh-icon" class="fa-solid fa-rotate text-cyan-700"></i>
+                                <span>手動刷新</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="orders-list-container" class="space-y-4">
+                        ${renderOrdersListContent()}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderOrdersListContent() {
+            if (ordersDB.length === 0) {
+                return `
+                    <div class="text-center py-16 glass-card rounded-2xl space-y-2">
+                        <i class="fa-solid fa-receipt text-4xl text-cyan-300"></i>
+                        <p class="text-white text-sm font-bold">目前尚無歷史訂單紀錄</p>
+                    </div>
+                `;
+            }
+
+            return ordersDB.map(order => {
+                const statusConfig = ORDER_STATUS_CONFIG[order.statusStep] || ORDER_STATUS_CONFIG[0];
+                return `
+                    <div class="glass-card rounded-2xl p-5 space-y-3 transition">
+                        <div class="flex flex-wrap justify-between items-center text-xs border-b border-white/15 pb-3 gap-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-slate-200 font-bold">訂單編號：</span>
+                                <span class="font-mono text-cyan-200 font-extrabold">${order.id}</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${statusConfig.color} flex items-center space-x-1.5">
+                                <i class="${statusConfig.icon}"></i>
+                                <span>${statusConfig.label}</span>
+                            </span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center text-cyan-300 font-bold text-lg border border-white/30 shrink-0">
+                                <i class="${order.statusStep === 3 ? 'fa-solid fa-box-open' : 'fa-solid fa-truck-fast'}"></i>
+                            </div>
+                            <div class="flex-1 min-w-0 space-y-1">
+                                <h4 class="font-extrabold text-sm text-white truncate">${order.itemsSummary}</h4>
+                                <p class="text-xs text-slate-200">下單時間：${order.time}</p>
+                                <div class="flex flex-wrap gap-2 pt-0.5 text-[11px]">
+                                    <span class="px-2 py-0.5 rounded bg-white/15 text-amber-200 border border-white/20"><i class="fa-solid fa-wallet mr-1"></i>${order.paymentMethod || '購不到幣全額支付'}</span>
+                                    <span class="px-2 py-0.5 rounded bg-white/15 text-cyan-200 border border-white/20"><i class="fa-solid fa-truck mr-1"></i>${order.shippingMethod || '購不到門市'}</span>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <p class="text-base font-black text-amber-300">NT$${order.totalPrice.toLocaleString()}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderOrdersListOnly() {
+            const container = document.getElementById('orders-list-container');
+            if (container) {
+                container.innerHTML = renderOrdersListContent();
+            }
+        }
+
+        function getCurrentFormattedTime() {
+            const now = new Date();
+            const YYYY = now.getFullYear();
+            const MM = String(now.getMonth() + 1).padStart(2, '0');
+            const DD = String(now.getDate()).padStart(2, '0');
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            return `${YYYY}-${MM}-${DD} ${hh}:${mm}:${ss}`;
+        }
+
+        function selectCategoryFilter(category) {
+            currentCategory = category;
+            if (activeView !== 'all' && activeView !== 'offers') {
+                switchView('all');
+            } else {
+                switchView(activeView);
+            }
+        }
+
+        function renderHeaderUser() {
+            const area = document.getElementById('auth-header-area');
+            if (!area) return;
+
+            if (currentUser.isLogged) {
+                area.innerHTML = `
+                    <div onclick="switchView('member')" class="flex items-center space-x-2 bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full cursor-pointer transition border border-white/50">
+                        <img src="${currentUser.avatar}" onerror="this.src='https://placehold.co/100x100/0ea5e9/ffffff?text=Aero'" class="w-6 h-6 rounded-full object-cover">
+                        <span class="text-xs font-extrabold text-white hidden sm:inline text-drop-shadow">${currentUser.name}</span>
+                    </div>
+                `;
+            } else {
+                area.innerHTML = `
+                    <button onclick="openAuthModal('login')" class="glossy-btn px-4 py-1 rounded-full text-xs font-extrabold text-slate-900">
+                        登入/註冊
+                    </button>
+                `;
+            }
+        }
+
+        function saveUserProfile(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('input-user-name').value.trim();
+            const avatarInput = document.getElementById('input-user-avatar-url').value.trim();
+
+            if (nameInput) currentUser.name = nameInput;
+            if (avatarInput) currentUser.avatar = avatarInput;
+
+            renderHeaderUser();
+            showNotification(`已成功更新會員資料：${currentUser.name}`);
+            switchView('member');
+        }
+
+        function selectPresetAvatar(url) {
+            const input = document.getElementById('input-user-avatar-url');
+            if (input) input.value = url;
+            const preview = document.getElementById('profile-avatar-preview');
+            if (preview) preview.src = url;
+        }
+
+        function logoutUser() {
+            currentUser.isLogged = false;
+            currentUser.name = "訪客";
+            renderHeaderUser();
+            showNotification("您已成功登出帳號");
+            switchView('home');
+        }
+
+        // Shopping Cart Drawer Controls & State
+        function addToCart(productId) {
+            const product = productsDB.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cartItems.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cartItems.push({ ...product, qty: 1 });
+            }
+
+            updateCartBadge();
+            renderCartItems();
+            showNotification(`已將「${product.name}」加入購物車`);
+        }
+
+        function updateCartQty(id, delta) {
+            const item = cartItems.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cartItems = cartItems.filter(i => i.id !== id);
+            }
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function updateCartBadge() {
+            const totalCount = cartItems.reduce((acc, curr) => acc + curr.qty, 0);
+            const badge = document.getElementById('cart-badge');
+            if (badge) badge.innerText = totalCount;
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            if (!drawer) return;
+            if (drawer.classList.contains('translate-x-full')) {
+                renderCartItems();
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function updateCartPaymentInfo() {
+            const paymentSelect = document.getElementById('checkout-payment-method');
+            const hintEl = document.getElementById('cart-coin-status-hint');
+            if (!paymentSelect || !hintEl) return;
+
+            const grandTotal = cartItems.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+            if (paymentSelect.value === '購不到幣全額支付') {
+                if (gobudaoCoins >= grandTotal) {
+                    hintEl.className = "text-[11px] px-2.5 py-1.5 rounded-lg bg-emerald-500/25 text-emerald-200 border border-emerald-400/40";
+                    hintEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>購不到幣餘額充足！結帳後將剩餘 ${(gobudaoCoins - grandTotal).toLocaleString()} 枚。`;
+                } else {
+                    const diff = grandTotal - gobudaoCoins;
+                    hintEl.className = "text-[11px] px-2.5 py-1.5 rounded-lg bg-amber-500/25 text-amber-200 border border-amber-400/40";
+                    hintEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i>目前尚差 <b>${diff.toLocaleString()} 枚</b>購不到幣，請先點鈔賺幣或改用其他付款方式。`;
+                }
+            } else {
+                hintEl.className = "text-[11px] px-2.5 py-1.5 rounded-lg bg-white/10 text-cyan-200";
+                hintEl.innerHTML = `<i class="fa-solid fa-info-circle mr-1"></i>已選擇「${paymentSelect.value}」，可直接點擊下方確認結帳。`;
+            }
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            const totalPriceEl = document.getElementById('cart-total-price');
+            if (!container || !totalPriceEl) return;
+
+            if (cartItems.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-2 text-slate-400">
+                        <i class="fa-solid fa-cart-arrow-down text-3xl"></i>
+                        <p class="text-sm">購物車目前是空的</p>
+                    </div>
+                `;
+                totalPriceEl.innerText = "NT$0";
+                updateCartPaymentInfo();
+                return;
+            }
+
+            let grandTotal = 0;
+            container.innerHTML = cartItems.map(item => {
+                const itemTotal = item.price * item.qty;
+                grandTotal += itemTotal;
+                return `
+                    <div class="flex items-center space-x-3 bg-white/10 p-3 rounded-xl border border-white/15">
+                        <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/0284c7/ffffff?text=Item'" class="w-14 h-14 rounded-lg object-cover">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-xs text-white line-clamp-1">${item.name}</h4>
+                            <p class="text-xs text-amber-300 font-bold">NT$${item.price.toLocaleString()}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateCartQty(${item.id}, -1)" class="w-6 h-6 rounded bg-white/20 hover:bg-white/40 font-bold text-xs flex items-center justify-center">-</button>
+                            <span class="text-xs font-bold">${item.qty}</span>
+                            <button onclick="updateCartQty(${item.id}, 1)" class="w-6 h-6 rounded bg-white/20 hover:bg-white/40 font-bold text-xs flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalPriceEl.innerText = `NT$${grandTotal.toLocaleString()}`;
+            updateCartPaymentInfo();
+        }
+
+        // Checkout Action -> Push Real Dynamic Order
+        function checkoutCart() {
+            if (cartItems.length === 0) {
+                showNotification("購物車為空，無法進行結帳");
+                return;
+            }
+
+            const paymentSelect = document.getElementById('checkout-payment-method');
+            const shippingSelect = document.getElementById('checkout-shipping-method');
+
+            const paymentMethod = paymentSelect ? paymentSelect.value : '購不到幣全額支付';
+            const shippingMethod = shippingSelect ? shippingSelect.value : '購不到門市';
+
+            let grandTotal = cartItems.reduce((acc, curr) => acc + (curr.price * curr.qty), 0);
+
+            // Check & deduct gobudaoCoins if paying with coins
+            if (paymentMethod === '購不到幣全額支付') {
+                if (gobudaoCoins < grandTotal) {
+                    const diff = grandTotal - gobudaoCoins;
+                    showNotification(`🪙 購不到幣不足（還差 ${diff.toLocaleString()} 枚），請先點鈔賺錢！`);
+                    return;
+                }
+                gobudaoCoins -= grandTotal;
+                syncCoinUI();
+            }
+
+            const firstItemName = cartItems[0].name;
+            const itemsSummary = cartItems.length > 1 ? `${firstItemName} 等 ${cartItems.length} 件商品` : `${firstItemName} 1 件`;
+
+            const newOrder = {
+                id: `#AERO-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+                time: getCurrentFormattedTime(),
+                itemsSummary: itemsSummary,
+                totalPrice: grandTotal,
+                paymentMethod: paymentMethod,
+                shippingMethod: shippingMethod,
+                statusStep: 0
+            };
+
+            ordersDB.unshift(newOrder);
+
+            cartItems = [];
+            updateCartBadge();
+            renderCartItems();
+            toggleCartDrawer();
+            showNotification(`🎉 訂單 ${newOrder.id} 已成功下單！即時物流處理中...`);
+            switchView('orders');
+        }
+
+        // Product Modal Details
+        function openProductModal(productId) {
+            const p = productsDB.find(item => item.id === productId);
+            if (!p) return;
+
+            const modalContent = document.getElementById('modal-product-content');
+            modalContent.innerHTML = `
+                <div class="rounded-xl overflow-hidden aspect-square">
+                    <img src="${p.image}" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded bg-cyan-500/30 text-cyan-200 text-xs font-bold border border-cyan-400/40">${p.category}</span>
+                        <h3 class="text-2xl font-bold text-white mt-1">${p.name}</h3>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${p.desc}</p>
+                    <div class="bg-white/5 p-3 rounded-lg border border-white/10 text-xs text-cyan-100 space-y-1">
+                        <p class="font-bold">規格說明：</p>
+                        <p class="text-slate-300">${p.specs}</p>
+                    </div>
+                    <div class="flex items-baseline space-x-3">
+                        <span class="text-2xl font-extrabold text-amber-300">NT$${p.price.toLocaleString()}</span>
+                        ${p.isOffer ? `<span class="text-sm text-slate-400 line-through">NT$${p.originalPrice.toLocaleString()}</span>` : ''}
+                    </div>
+                    <button onclick="addToCart(${p.id}); closeProductModal();" class="glossy-primary w-full py-3 rounded-xl font-bold text-sm shadow-lg flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>立即加入購物車</span>
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // Global Search Bar Handler
+        function handleGlobalSearch(e) {
+            searchKeyword = e.target.value;
+            if (e.key === 'Enter') {
+                triggerSearch();
+            }
+        }
+
+        function triggerSearch() {
+            const input = document.getElementById('global-search-input');
+            if (input) searchKeyword = input.value;
+            switchView('all');
+        }
+
+        // Auth Modal Handlers
+        function openAuthModal(tab) {
+            switchAuthTab(tab);
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('auth-modal-title').innerText = isLogin ? '會員登入' : '註冊新帳號';
+            document.getElementById('auth-submit-btn').innerText = isLogin ? '立即登入' : '完成註冊並登入';
+            document.getElementById('register-fields').classList.toggle('hidden', isLogin);
+
+            document.getElementById('auth-tab-login').className = isLogin ? 'flex-1 py-1.5 rounded-md text-xs font-bold bg-sky-500 text-white shadow transition' : 'flex-1 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition';
+            document.getElementById('auth-tab-register').className = !isLogin ? 'flex-1 py-1.5 rounded-md text-xs font-bold bg-sky-500 text-white shadow transition' : 'flex-1 py-1.5 rounded-md text-xs font-bold text-slate-300 hover:text-white transition';
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            const regName = document.getElementById('reg-name').value;
+
+            currentUser.isLogged = true;
+            currentUser.email = email;
+            currentUser.name = regName.trim() ? regName : email.split('@')[0];
+            currentUser.avatar = presetAvatars[0];
+
+            renderHeaderUser();
+            closeAuthModal();
+            showNotification(`歡迎回來，${currentUser.name}！`);
+        }
+
+        // Notification Toast
+        function showNotification(msg) {
+            const box = document.getElementById('notification-box');
+            const text = document.getElementById('notification-text');
+            if (box && text) {
+                text.innerText = msg;
+                box.classList.remove('translate-y-24', 'opacity-0');
+                setTimeout(() => {
+                    box.classList.add('translate-y-24', 'opacity-0');
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
